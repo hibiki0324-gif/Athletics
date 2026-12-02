@@ -58,13 +58,13 @@ function ScheduleList({matches,selectedYear,setSelectedYear,availableYears}:Sche
                                     }`}
                                     onClick={()=>setSearchParams({match_id:String(match.id)})}
                                     >
-                                    <th className="w-28 px-3 py-3 text-left font-medium text-gray-500">
+                                    <th className="w-28 px-3 py-3 text-left font-medium text-gray-500 whitespace-nowrap">
                                         {match.match_date}
                                     </th>
-                                    <td className="px-3 py-3 text-left font-medium text-slate-900">
+                                    <td className="px-3 py-3 text-left font-medium text-slate-900 whitespace-nowrap">
                                         {`${homeTeam?.team_name ?? "未定"} vs ${awayTeam?.team_name ?? "未定"}`}
                                     </td>
-                                    <td className="px-3 py-3 text-left text-slate-900">
+                                    <td className="px-3 py-3 text-left text-slate-900 max-w-32 truncate">
                                         {match.venue ?? "未定"}
                                     </td>
                                 </tr>

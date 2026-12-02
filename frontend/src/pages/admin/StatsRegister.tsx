@@ -5,9 +5,12 @@ import Title from "../../components/admin/stats/Title";
 import type { MatchSummary } from "../../types/match";
 import type { Player, Position } from "../../types/player";
 import type { BattingStatRow, LineupRow, MatchBattingStatResponse, MatchLineupResponse } from "../../types/stats";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 function StatsRegister() {
+
+    //リダイレクトフック
+    const navigate = useNavigate();
 
     //試合結果/選手/ポジション一覧取得
     const [results, setResults] = useState<MatchSummary[] | undefined>(undefined);
@@ -127,10 +130,14 @@ function StatsRegister() {
         setLineupRow(lineupRow?.filter((_, i) => i !== index));
     }
 
+    //クエリパラメータ取得
     const [searchParams, setSearchParams] = useSearchParams();
     const selectedId = searchParams.get("result_id");
     const selectedResultId = results?.find((result) => result.id === Number(selectedId));
     const matchTeamId = selectedResultId?.teams.find((team) => team.team_name === "アスレチックス")?.id;
+
+    //選択解除ボタン
+    const clearButton = () => setSearchParams({});
 
     //selectedIdが変わると空or既存データ読み込み
     useEffect(() => {
@@ -350,7 +357,13 @@ function StatsRegister() {
 
                 await battingStatRequest.json();
                 alert("打撃成績の登録が完了しました。");
-                setSearchParams("");
+
+                if(window.confirm("個人成績登録を続けますか？")){
+                    setSearchParams("");
+                } else {
+                    navigate("/admin");
+                }
+                
                 
             }catch(error){
                 alert(error);
@@ -390,6 +403,8 @@ function StatsRegister() {
                     matchBattingStat={matchBattingStat}
                     updateBattingStat={updateBattingStat}
                     handleBattingSubmit={handleBattingSubmit}
+                    selectedId={selectedId}
+                    clearButton={clearButton}
                 />
             </div>
         </div>

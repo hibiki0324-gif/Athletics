@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import ScheduleForm from "../../components/admin/schedule/ScheduleForm";
 import ScheduleList from "../../components/admin/schedule/ScheduleList";
 import Title from "../../components/admin/schedule/Title";
@@ -8,49 +8,31 @@ import type { MatchSummary, Season, Team } from "../../types/match";
 
 function ScheduleEdit() {
 
-    /* シーズンデータを取得 */
+    /* シーズン・チーム・選手データを初回起動時に取得 */
     const [seasons,setSeasons] = useState<Season[] | undefined>(undefined);
-
-    useEffect(()=>{
-        const getSeasons = async()=>{
-            try{
-                const seasonResponse = await fetch("http://localhost:8000/seasons");
-
-                if(!seasonResponse.ok){
-                    throw new Error("シーズンデータの取得に失敗しました。");
-                }
-
-                const seasonResponseData:Season[] = await seasonResponse.json();
-                setSeasons(seasonResponseData);
-            }
-            catch(error){
-                alert(error);
-            }
-        }
-        getSeasons();
-
-    },[])
-
-    /* チームデータを取得 */
     const [teams,setTeams] = useState<Team[] | undefined>(undefined);
 
     useEffect(()=>{
-        const getTeams = async()=>{
+        const getData = async()=>{
             try{
+                const seasonResponse = await fetch("http://localhost:8000/seasons");
                 const teamResponse = await fetch("http://localhost:8000/teams");
 
-                if(!teamResponse.ok){
-                    throw new Error("チームデータの取得に失敗しました。");
+                if(!seasonResponse.ok || !teamResponse.ok){
+                    throw new Error("初回データの取得に失敗しました。");
                 }
 
+                const seasonResponseData:Season[] = await seasonResponse.json();
                 const teamResponseData:Team[] = await teamResponse.json();
+                setSeasons(seasonResponseData);
                 setTeams(teamResponseData);
             }
             catch(error){
                 alert(error);
             }
         }
-        getTeams();
+        getData();
+        getMatches();
 
     },[])
 
@@ -73,10 +55,6 @@ function ScheduleEdit() {
         }
     }
 
-    useEffect(()=>{
-        getMatches();
-    },[])
-
     /* 年で絞り込み（当年は試合がなくても選択できる） */
     const currentYear = String(new Date().getFullYear());
     const [selectedYear,setSelectedYear] = useState<string>(currentYear);
@@ -98,6 +76,9 @@ function ScheduleEdit() {
     const [inputVenue, setInputVenue] = useState<string>("");
     const [inputHomeTeamId, setInputHomeTeamId] = useState<string>("");
     const [inputAwayTeamId, setInputAwayTeamId] = useState<string>("");
+
+    //リダイレクトフック
+    const navigate = useNavigate();
 
     //クエリパラメータ取得
     const [searchParams, setSearchParams] = useSearchParams();
@@ -157,8 +138,7 @@ function ScheduleEdit() {
             return;
         }
 
-        //対戦チームの登録は既存のチームを削除して作り直すため、
-        //試合結果が登録済みの場合は結果も削除される
+        /*対戦チームの登録は既存のチームを削除して作り直すため、試合結果が登録済みの場合は結果も削除される*/
         const isTeamsChanged =
             String(selectedHomeTeamId ?? "") !== inputHomeTeamId ||
             String(selectedAwayTeamId ?? "") !== inputAwayTeamId;
@@ -234,8 +214,13 @@ function ScheduleEdit() {
                 }
 
                 alert(selectedMatch ? "更新完了" : "登録完了");
-                clearButton();
                 getMatches();
+
+                if(window.confirm("続けて試合日程を登録しますか？")){
+                    clearButton();
+                } else {
+                    navigate("/admin");
+                }
 
             }
             catch (error) {
@@ -263,8 +248,13 @@ function ScheduleEdit() {
                 }
 
                 alert("試合日程を削除しました。");
-                clearButton();
                 getMatches();
+
+                if(window.confirm("続けて試合日程を登録しますか？")){
+                    clearButton();
+                } else {
+                    navigate("/admin");
+                }
 
             } catch(error){
                 alert(error)
