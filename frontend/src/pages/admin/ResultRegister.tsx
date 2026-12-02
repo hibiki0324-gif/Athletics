@@ -4,9 +4,12 @@ import Title from "../../components/admin/results/Title";
 import { useEffect, useState } from "react";
 import { type MatchDetail, type MatchSummary, type MatchTeam } from "../../types/match";
 import type { Player } from "../../types/player";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 function ResultRegister(){
+
+    //リダイレクトフック
+    const navigate = useNavigate();
 
     //ResultList用
     //試合結果一覧取得（登録・更新後にも再取得する）
@@ -27,10 +30,6 @@ function ResultRegister(){
         }
     }
 
-    useEffect(()=>{
-        getResults();
-    },[]);
-
     //対戦相手検索機能
     const [searchTeam,setSearchTeam] = useState<string>("");
 
@@ -41,22 +40,26 @@ function ResultRegister(){
         )
     });
 
-    //選手データ取得
+    //選手・試合データを初回マウント時に取得
     const [players,setPlayers] = useState<Player[] | undefined>(undefined);
 
     useEffect(()=>{
         const getPlayers = async()=>{
-            const playerRes = await fetch("http://localhost:8000/players");
+            try{
+                const playerRes = await fetch("http://localhost:8000/players");
 
-            if(!playerRes.ok){
-                throw new Error("選手情報を取得できませんでした。");
+                if(!playerRes.ok){
+                    throw new Error("選手情報を取得できませんでした。");
+                }
+
+                const playerData:Player[] = await playerRes.json();
+                setPlayers(playerData);
+            }catch(error){
+                alert(error);
             }
-
-            const playerData:Player[] = await playerRes.json();
-            setPlayers(playerData);
         }
-
         getPlayers();
+        getResults();
 
     },[])
 
@@ -290,9 +293,13 @@ function ResultRegister(){
 
                 await matchDecisionsRequest.json();
                 alert(hasResult ? "試合結果を更新しました。" : "試合結果を登録しました。");
-
                 getResults();
-                clearButton();
+                
+                if(window.confirm("試合結果登録を続けますか？")){
+                    clearButton();
+                } else {
+                    navigate("/admin");
+                }
 
             }catch(error){
                 alert(error);

@@ -1,6 +1,7 @@
 import type { MatchSummary } from "../../../types/match";
 import type { Player, Position } from "../../../types/player";
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import type { BattingStatRow, LineupRow } from "../../../types/stats";
 
 type StatsRegisterFormProps ={
@@ -25,10 +26,13 @@ type StatsRegisterFormProps ={
     onSubmit:(e:React.SubmitEvent<HTMLFormElement>)=>void,
     matchBattingStat:BattingStatRow[] | undefined,
     updateBattingStat:(playerId:number, field:keyof BattingStatRow, value:number)=>void
-    handleBattingSubmit:(e:React.SubmitEvent<HTMLFormElement>)=>void
+    handleBattingSubmit:(e:React.SubmitEvent<HTMLFormElement>)=>void,
+    selectedId:string | null,
+    clearButton:()=>void
 }
 
 function StatsRegisterForm({
+    results,
     players,
     positions,
     lineupRow,
@@ -49,11 +53,15 @@ function StatsRegisterForm({
     onSubmit,
     matchBattingStat,
     updateBattingStat,
-    handleBattingSubmit
+    handleBattingSubmit,
+    selectedId,
+    clearButton
 }:StatsRegisterFormProps){
 
     //スタメン/打撃成績フォームの表示切り替えstate
-    const [activeTab,setActiveTab] = useState<"lineup" | "batting">("lineup")
+    const [activeTab,setActiveTab] = useState<"lineup" | "batting">("lineup");
+    //試合選択プルダウン（StatsListの行クリックと同じクエリパラメータを使う）
+    const [,setSearchParams] = useSearchParams();
 
     return(
         <div className="h-full min-w-0 bg-white rounded-2xl shadow-md px-10 pt-5 border border-gray-300">
@@ -61,23 +69,48 @@ function StatsRegisterForm({
                 <h1 className="font-bold text-2xl">個人成績登録フォーム</h1>
                 <button
                     className="px-5 py-2 text-base font-bold text-white bg-blue-500 border border-gray-300 rounded-lg transition-colors hover:bg-blue-600"
-
+                    onClick={clearButton}
                 >
                     選択解除
                 </button>
             </div>
+            <div className="flex flex-col gap-2 mb-6">
+                <label className="text-sm font-bold text-gray-600" htmlFor="matchSelect">試合選択</label>
+                <select
+                    className="w-full h-10 px-3 border border-gray-300 rounded-md"
+                    id="matchSelect"
+                    value={selectedId ?? ""}
+                    onChange={(e)=>setSearchParams({ result_id: e.target.value })}
+                >
+                    <option value="" disabled>選択してください</option>
+                    {results?.map((result)=>{
+                        const opponentTeam = result.teams.find((team)=>team.team_name !== "アスレチックス");
+                        return(
+                            <option key={result.id} value={result.id}>
+                                {`${result.match_date.replaceAll("-", "/")} VS${opponentTeam?.team_name ?? ""}`}
+                            </option>
+                        );
+                    })}
+                </select>
+            </div>
+            {!selectedId ? (
+                <div className="flex items-center justify-center h-80 text-base text-gray-500">
+                    試合結果一覧から結果を入力する試合を選択してください
+                </div>
+            ) : (
+            <>
             <div className="border-b border-gray-200 mb-6">
                 <ul className="flex gap-1">
-                    <li 
-                        className={`px-4 py-2 text-base font-semibold cursor-pointer border-b-2 
+                    <li
+                        className={`px-4 py-2 text-base font-semibold cursor-pointer border-b-2
                             ${activeTab === "lineup" ? "text-blue-800 border-blue-800" : "text-gray-600 border-transparent"}
                         `}
                         onClick={()=>setActiveTab("lineup")}
                     >
                         出場選手登録
                     </li>
-                    <li 
-                        className={`px-4 py-2 text-base font-semibold cursor-pointer border-b-2 
+                    <li
+                        className={`px-4 py-2 text-base font-semibold cursor-pointer border-b-2
                             ${activeTab === "batting" ? "text-blue-800 border-blue-800" : "text-gray-600 border-transparent"}
                         `}
                         onClick={()=>setActiveTab("batting")}
@@ -355,6 +388,8 @@ function StatsRegisterForm({
                 </div>
                 <button className="self-center w-50 h-13 text-xl text-white bg-blue-500 rounded-md hover:opacity-90 mt-2">登録</button>
             </form>
+            )}
+            </>
             )}
         </div>
     )
