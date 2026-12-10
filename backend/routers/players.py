@@ -8,6 +8,7 @@ from models.position import Position
 from models.player_position import PlayerPosition
 from schemas.position import PlayerPositionsUpdate
 from schemas.position import PlayerPositionsUpdate, PositionResponse
+from services.auth import get_current_admin_user
 
 
 router = APIRouter(
@@ -52,6 +53,7 @@ def get_player(
 def create_player(
     player_data: PlayerCreate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     existing_player = (
         db.query(Player)
@@ -84,6 +86,7 @@ def update_player(
     player_id: int,
     player_data: PlayerUpdate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     player = (
         db.query(Player)
@@ -164,6 +167,7 @@ def update_player_positions(
     player_id: int,
     position_data: PlayerPositionsUpdate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     player = (
         db.query(Player)

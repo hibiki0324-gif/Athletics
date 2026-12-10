@@ -1,9 +1,21 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import logo from '../../assets/logo.png';
+import useAuth from '../../context/useAuth';
 
 function Header() {
     const [isScrolled, setIsScrolled] = useState<boolean>(false);
+    const {isLoggedIn, isAdmin, logout} = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = async () => {
+        await fetch("http://localhost:8000/auth/logout", {
+            method: "POST",
+            credentials: "include",
+        });
+        logout();
+        navigate("/");
+    };
 
     useEffect(() => {
         const handleScroll = () => {
@@ -35,7 +47,6 @@ function Header() {
                 `}
             >
                 <div></div>
-
                 <div className="flex justify-center mt-[10px]">
                     <img
                         src={logo}
@@ -43,12 +54,21 @@ function Header() {
                         className="w-[20%] h-auto"
                     />
                 </div>
-
-                <div className="flex justify-end pr-[50px]">
-                    <Link to="/login">ログイン</Link>
-                    <div className='pl-2 text-red-500'>
-                        <Link to="/admin">管理ページ（動作確認用）</Link>
-                    </div>
+                <div className="flex justify-end pr-[50px] gap-6 font-medium text-lg">
+                    {isLoggedIn ? (
+                        <>
+                            {isAdmin && (
+                                <div className="pl-2">
+                                    <Link to="/admin">管理ページ</Link>
+                                </div>
+                            )}
+                            <button onClick={handleLogout} className="pl-2">
+                                ログアウト
+                            </button>
+                        </>
+                    ) : (
+                        <Link to="/login">ログイン</Link>
+                    )}
                 </div>
             </div>
 

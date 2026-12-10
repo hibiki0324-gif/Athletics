@@ -1,17 +1,30 @@
 import { Link } from "react-router-dom";
 
-function LoginForm(){
+type LoginFormProps = {
+    userId:string,
+    setUserId:(value:string)=>void,
+    password:string,
+    setPassword:(value:string)=>void
+    onSubmit:(e: React.SubmitEvent<HTMLFormElement>)=>void
+}
+
+function LoginForm({userId,setUserId,password,setPassword,onSubmit}:LoginFormProps){
     return(
         <div className="w-full max-w-4xl mx-auto px-30">
-            <form action="#" method="post" className="flex flex-col gap-6">
+            <form 
+                className="flex flex-col gap-6"
+                onSubmit={onSubmit}
+            >
                 <div className="w-full">
                     <label htmlFor="userId" className="block mb-2 text-xl font-bold text-slate-900">
                         ユーザーID
                     </label>
                     <input
+                        className="w-full px-4 py-3 text-base border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-700"
                         id="userId"
                         type="text"
-                        className="w-full px-4 py-3 text-base border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-700"
+                        value={userId}
+                        onChange={(e)=>setUserId(e.target.value)}
                     />
                 </div>
                 <div className="w-full">
@@ -19,15 +32,18 @@ function LoginForm(){
                         パスワード
                     </label>
                     <input
+                        className="w-full px-4 py-3 text-base border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-700"
                         id="password"
                         type="password"
-                        className="w-full px-4 py-3 text-base border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-700"
+                        value={password}
+                        onChange={(e)=>setPassword(e.target.value)}
                     />
                 </div>
                 <div className="flex justify-center pt-[20px]">
                     <button
-                        type="submit"
-                        className="w-60 mr-4 py-4 text-xl font-bold text-white bg-red-500 rounded-md transition-colors hover:bg-red-700">
+                        className="w-60 mr-4 py-4 text-xl font-bold text-white bg-red-500 rounded-md transition-colors hover:bg-red-700"
+                        type="submit"    
+                    >
                         送信
                     </button>
                     <Link to="/"
