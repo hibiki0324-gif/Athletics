@@ -21,8 +21,10 @@ from schemas.match import (
     MatchUpdate,
     MatchResponse,
     MatchDetailResponse,
-    MatchListResponse, 
+    MatchListResponse,
 )
+
+from services.auth import get_current_admin_user
 
 
 router = APIRouter(
@@ -417,6 +419,7 @@ def get_match(
 def create_match(
     match_data: MatchCreate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     season = (
         db.query(Season)
@@ -452,6 +455,7 @@ def update_match(
     match_id: int,
     match_data: MatchUpdate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     match = (
         db.query(Match)
@@ -495,6 +499,7 @@ def update_match(
 def delete_match(
     match_id: int,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     match = (
         db.query(Match)

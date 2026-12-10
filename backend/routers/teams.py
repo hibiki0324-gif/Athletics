@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from app.database import SessionLocal
 from models.team import Team
 from schemas.team import TeamCreate, TeamUpdate, TeamResponse
+from services.auth import get_current_admin_user
 
 
 router = APIRouter(
@@ -54,6 +55,7 @@ def get_team(
 def create_team(
     team_data: TeamCreate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     existing_team = (
         db.query(Team)
@@ -83,6 +85,7 @@ def update_team(
     team_id: int,
     team_data: TeamUpdate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     team = (
         db.query(Team)
