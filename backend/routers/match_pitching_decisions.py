@@ -10,6 +10,7 @@ from schemas.match_pitching_decision import (
     MatchPitchingDecisionResponse,
     MatchPitchingDecisionUpdate,
 )
+from services.auth import get_current_admin_user
 
 
 router = APIRouter(
@@ -91,6 +92,7 @@ def update_pitching_decisions(
     match_id: int,
     data: MatchPitchingDecisionUpdate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     # --------------------------------
     # 試合存在チェック

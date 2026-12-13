@@ -31,7 +31,7 @@ function PlayerRegister() {
         getPositions();
         getPlayers();
 
-    },[])
+    },[]);
 
     /* 選手データを取得（登録・更新・削除後にも再取得する） */
     const [players,setPlayers] = useState<Player[] | undefined>(undefined);
@@ -91,12 +91,38 @@ function PlayerRegister() {
     const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
 
+        const uniformNumber = Number(inputNumber);
+
+        //背番号の整数チェック
+        if(inputNumber.trim() === "" || !Number.isInteger(uniformNumber) || uniformNumber < 0){
+            alert("背番号は0以上の整数で入力して下さい");
+            return;
+        }
+
+        //背番号の重複チェック
+        const isDuplicateNumber =
+            players?.some((player) =>
+                player.uniform_number === uniformNumber &&
+                player.id !== selectedPlayer?.id
+            );
+
+        if (isDuplicateNumber) {
+            alert("この背番号は既に使用されています。");
+            return;
+        }
+
+        //選手登録データ雛形
         const playerData = {
             name: inputName,
-            uniform_number: Number(inputNumber),
+            uniform_number: uniformNumber,
             throwing_hand: inputThrowing,
             batting_hand: inputBatting,
             profile_image: inputImage || null,
+        }
+
+        if(inputPositions.length === 0){
+            alert("ポジションは1つ以上選択してください。");
+            return;
         }
 
         const postPlayer = async () => {

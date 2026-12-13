@@ -10,6 +10,7 @@ from schemas.match_batting_stat import (
     MatchBattingStatResponse,
     MatchBattingStatsUpdate,
 )
+from services.auth import get_current_admin_user
 
 
 router = APIRouter(
@@ -104,6 +105,7 @@ def update_batting_stats(
     match_id: int,
     data: MatchBattingStatsUpdate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     match = (
         db.query(Match)

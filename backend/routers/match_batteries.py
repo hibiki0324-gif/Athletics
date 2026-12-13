@@ -10,6 +10,7 @@ from schemas.match_battery import (
     MatchBatteriesUpdate,
     MatchBatteryResponse,
 )
+from services.auth import get_current_admin_user
 
 
 router = APIRouter(
@@ -95,6 +96,7 @@ def update_batteries(
     match_id: int,
     data: MatchBatteriesUpdate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     match = (
         db.query(Match)

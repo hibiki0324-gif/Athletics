@@ -9,6 +9,7 @@ from schemas.match_team import (
     MatchTeamResponse,
     MatchTeamsUpdate,
 )
+from services.auth import get_current_admin_user
 
 
 router = APIRouter(
@@ -71,6 +72,7 @@ def update_match_teams(
     match_id: int,
     data: MatchTeamsUpdate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     match = (
         db.query(Match)

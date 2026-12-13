@@ -27,3 +27,13 @@ class UserResponse(BaseModel):
     is_admin: bool
     is_active: bool
     last_login_at: datetime | None
+
+
+class UserLogin(BaseModel):
+    login_id: str
+    password: str
+
+
+class AuthUserResponse(BaseModel):
+    login_id: str
+    is_admin: bool
