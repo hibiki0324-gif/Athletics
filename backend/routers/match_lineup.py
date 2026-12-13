@@ -13,6 +13,7 @@ from schemas.match_lineup import (
     MatchLineupResponse,
     MatchLineupUpdate,
 )
+from services.auth import get_current_admin_user
 
 
 router = APIRouter(
@@ -124,6 +125,7 @@ def update_match_lineup(
     match_id: int,
     data: MatchLineupUpdate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     match = (
         db.query(Match)

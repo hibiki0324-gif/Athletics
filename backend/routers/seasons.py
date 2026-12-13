@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from app.database import SessionLocal
 from models.season import Season
 from schemas.season import SeasonCreate, SeasonUpdate, SeasonResponse
+from services.auth import get_current_admin_user
 
 
 router = APIRouter(
@@ -50,6 +51,7 @@ def get_season(
 def create_season(
     season_data: SeasonCreate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     existing_season = (
         db.query(Season)
@@ -80,6 +82,7 @@ def update_season(
     season_id: int,
     season_data: SeasonUpdate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     season = (
         db.query(Season)

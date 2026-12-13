@@ -12,6 +12,7 @@ from models.match_battery import MatchBattery
 from models.match_pitching_decision import MatchPitchingDecision
 from models.user import User
 
+from routers.auth import router as auth_router
 from routers.players import router as players_router
 from routers.seasons import router as seasons_router
 from routers.teams import router as teams_router
@@ -52,6 +53,7 @@ def check_database():
 
         return {"database": result.scalar() == 1}
 
+app.include_router(auth_router)
 app.include_router(players_router)
 app.include_router(seasons_router)
 app.include_router(teams_router)

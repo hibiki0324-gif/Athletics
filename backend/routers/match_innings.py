@@ -11,6 +11,7 @@ from schemas.match_inning import (
     MatchInningsUpdate,
     MatchTeamInningsResponse,
 )
+from services.auth import get_current_admin_user
 
 
 router = APIRouter(
@@ -98,6 +99,7 @@ def update_match_innings(
     match_id: int,
     data: MatchInningsUpdate,
     db: Session = Depends(get_db),
+    _: dict = Depends(get_current_admin_user),
 ):
     match = (
         db.query(Match)
