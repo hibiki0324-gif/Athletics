@@ -9,15 +9,19 @@ type StatsListProps = {
 function StatsList({results,setSearchTeam}:StatsListProps){
 
     //試合選択時にクエリパラメータ取得
-    const [,setSearchParams] = useSearchParams();
+    const [searchParams,setSearchParams] = useSearchParams();
+    const selectedId = searchParams.get("result_id");
+    //試合結果全件数をカウント
+    const resultCount = results?.length ?? 0;
 
     return(
         <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-5 flex flex-col gap-4">
             <div className="flex items-center justify-between">
                 <h1 className="text-2xl font-bold text-slate-900">試合結果一覧</h1>
-                <span className="text-base text-gray-500">全0件</span>
+                <span className="text-base text-gray-500">
+                    {`全${resultCount}件`}
+                </span>
             </div>
-
             <div className="my-1">
                 <label className="sr-only" htmlFor="search">対戦チーム名検索バー</label>
                 <input
@@ -28,7 +32,6 @@ function StatsList({results,setSearchTeam}:StatsListProps){
                     onChange={(e)=>setSearchTeam(e.target.value)}
                 />
             </div>
-
             <div className="overflow-y-auto max-h-160 my-1">
                 <table className="w-full border-collapse text-base">
                     <thead>
@@ -44,10 +47,11 @@ function StatsList({results,setSearchTeam}:StatsListProps){
                             const opponentTeam = result.teams.find((team)=>team.team_name !== "アスレチックス");
                             const myTeamScore = myTeam?.final_score;
                             const opponentTeamScore = opponentTeam?.final_score;
-
                             return(
                                 <tr
-                                    className="border-b border-gray-200 hover:bg-blue-200 cursor-pointer"
+                                    className={`border-b border-gray-200 hover:bg-blue-200 cursor-pointer ${
+                                        selectedId === String(result.id) ? "bg-blue-100" : ""
+                                }`}
                                     key={result?.id}
                                     onClick={()=>setSearchParams({result_id:String(result.id)})}
                                 >

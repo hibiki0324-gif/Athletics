@@ -9,7 +9,8 @@ type PlayerListProps = {
 function PlayerList({players,setSearchPlayer}:PlayerListProps){
 
     //クエリパラメータ
-    const [,setSearchParams] = useSearchParams();
+    const [searchParams,setSearchParams] = useSearchParams();
+    const selectedId = searchParams.get("player_id");
     //選手人数カウント
     const playerCount = players?.length ?? 0;
 
@@ -19,7 +20,6 @@ function PlayerList({players,setSearchPlayer}:PlayerListProps){
                 <h1 className="text-2xl font-bold text-slate-900">選手一覧</h1>
                 <span className="text-base text-gray-500">{`全${playerCount}件`}</span>
             </div>
-
             <div className="my-1">
                 <label htmlFor="playerSort" className="sr-only">選手名・背番号で検索</label>
                 <input
@@ -30,7 +30,6 @@ function PlayerList({players,setSearchPlayer}:PlayerListProps){
                     onChange={(e)=>setSearchPlayer(e.target.value)}
                 />
             </div>
-
             <div className="overflow-y-auto max-h-100 my-1">
                 <table className="w-full border-collapse text-base">
                     <thead>
@@ -43,7 +42,8 @@ function PlayerList({players,setSearchPlayer}:PlayerListProps){
                     <tbody>
                         {players?.map((player)=>(
                         <tr key={player.id}
-                            className="cursor-pointer border-b border-gray-200 hover:bg-blue-200"
+                            className={`cursor-pointer border-b border-gray-200 hover:bg-blue-200 ${
+                                selectedId === String(player.id) ? "bg-blue-100" : ""}`}
                             onClick={()=>setSearchParams({player_id:String(player.id)})}
                             >
                             <th className="w-10 px-3 py-3 text-center font-medium text-gray-500">

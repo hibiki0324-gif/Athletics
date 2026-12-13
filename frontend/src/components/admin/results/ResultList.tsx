@@ -8,7 +8,8 @@ type resultProps = {
 
 function ResultList({results,setSearchTeam}:resultProps){
 
-    const [,setSearchParams] = useSearchParams();
+    const [searchParams,setSearchParams] = useSearchParams();
+    const selectedId = searchParams.get("result_id");
     const resultCount = results?.length ?? 0;
 
     return(
@@ -46,9 +47,11 @@ function ResultList({results,setSearchTeam}:resultProps){
                         const opponentTeamScore = opponentTeam?.final_score;
 
                         return(
-                            <tr 
-                                key={result.id} 
-                                className="border-b border-gray-200 hover:bg-blue-200 cursor-pointer"
+                            <tr
+                                key={result.id}
+                                className={`border-b border-gray-200 hover:bg-blue-200 cursor-pointer ${
+                                    selectedId === String(result.id) ? "bg-blue-100" : ""
+                                }`}
                                 onClick={()=>setSearchParams({result_id:String(result.id)})}
                             >
                                 

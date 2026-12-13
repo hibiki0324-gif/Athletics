@@ -3,38 +3,82 @@ import PlayerRegisterForm from "../../components/admin/players/PlayerRegisterFor
 import PlayerList from "../../components/admin/players/PlayerList";
 import Title from "../../components/admin/players/Title";
 import type { Player, Position } from "../../types/player";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 
 function PlayerRegister() {
 
-    /* ポジション・選手データを取得 */
+    /* ポジションデータ・選手データを初回取得 */
     const [positions,setPositions] = useState<Position[] | undefined>(undefined);
-    const [players,setPlayers] = useState<Player[] | undefined>(undefined);
-    
+
     useEffect(()=>{
 
-        const getFetch = async()=>{
+        const getPositions = async()=>{
             try{
                 const positionResponse = await fetch("http://localhost:8000/positions");
-                const playerResponse = await fetch("http://localhost:8000/players");
 
-                if(!positionResponse.ok || !playerResponse.ok){
+                if(!positionResponse.ok){
                     throw new Error("ポジションデータの取得に失敗しました。");
                 }
 
                 const positionResponseData:Position[] = await positionResponse.json();
-                const playerResponseData:Player[] = await playerResponse.json();
                 setPositions(positionResponseData);
-                setPlayers(playerResponseData);
             }
             catch(error){
                 alert(error);
             }
         }
-        getFetch();
+        getPositions();
+        getPlayers();
 
     },[]);
+
+    /* 選手データを取得（登録・更新・削除後にも再取得する） */
+    const [players,setPlayers] = useState<Player[] | undefined>(undefined);
+
+    const getPlayers = async()=>{
+        try{
+            const playerResponse = await fetch("http://localhost:8000/players");
+
+            if(!playerResponse.ok){
+                throw new Error("選手情報を取得できませんでした。");
+            }
+
+            const playerResponseData:Player[] = await playerResponse.json();
+            setPlayers(playerResponseData);
+        }
+        catch(error){
+            alert(error);
+        }
+    }
+
+    //選手名検索バーの状態管理
+    const [searchPlayer,setSearchPlayer] = useState<string>("");
+
+    const filterPlayer = 
+        players?.filter((player)=>player.name.includes(searchPlayer));
+
+    //クエリパラメータ取得
+    const [searchParams, setSearchParams] = useSearchParams();
+    const selectedId = searchParams.get("player_id");
+    const selectedPlayer = players?.find((player) => player.id === Number(selectedId));
+
+    //クエリパラメータのvalueでフォームの値を入力
+    useEffect(()=>{
+
+        if(selectedPlayer){
+            setInputName(selectedPlayer.name);
+            setInputNumber(String(selectedPlayer.uniform_number));
+            setInputBatting(selectedPlayer.batting_hand);
+            setInputThrowing(selectedPlayer.throwing_hand);
+            setInputPositions(selectedPlayer.positions.map((position) => position.id));
+            setInputImage(selectedPlayer.profile_image);
+        }
+
+    },[selectedPlayer]);
+
+    //リダイレクトフック
+    const navigate = useNavigate();
 
     /* 選手登録(Player+Position) */
     const [inputName, setInputName] = useState<string>("");
@@ -137,14 +181,19 @@ function PlayerRegister() {
                 await positionRequest.json();
 
                 alert(selectedPlayer ? "更新完了" : "登録完了");
-                setInputName("");
-                setInputNumber("");
-                setInputThrowing("");
-                setInputBatting("");
-                setInputPositions([]);
-                setInputImage(null);
-                setSearchParams({});
-
+                getPlayers();
+                
+                if(window.confirm("続けて別の選手を登録しますか？")){
+                    setInputName("");
+                    setInputNumber("");
+                    setInputThrowing("");
+                    setInputBatting("");
+                    setInputPositions([]);
+                    setInputImage(null);
+                    setSearchParams({});
+                } else {
+                    navigate("/admin");
+                }
             }
             catch (error) {
                 alert(error);
@@ -152,25 +201,6 @@ function PlayerRegister() {
         }
         postPlayer();
     }
-
-    //クエリパラメータ取得
-    const [searchParams, setSearchParams] = useSearchParams();
-    const selectedId = searchParams.get("player_id");
-    const selectedPlayer = players?.find((player) => player.id === Number(selectedId));
-
-    //クエリパラメータのvalueでフォームの値を入力
-    useEffect(()=>{
-
-        if(selectedPlayer){
-            setInputName(selectedPlayer.name);
-            setInputNumber(String(selectedPlayer.uniform_number));
-            setInputBatting(selectedPlayer.batting_hand);
-            setInputThrowing(selectedPlayer.throwing_hand);
-            setInputPositions(selectedPlayer.positions.map((position) => position.id));
-            setInputImage(selectedPlayer.profile_image);
-        }
-
-    },[selectedPlayer]);
 
     //Formクリア（新規登録ボタン）
     const clearButton = () => {
@@ -182,18 +212,13 @@ function PlayerRegister() {
         setInputImage(null);
         setSearchParams({});
     }
-    
-    //選手名検索バーの状態管理
-    const [searchPlayer,setSearchPlayer] = useState<string>("");
-
-    const filterPlayer = 
-        players?.filter((player)=>player.name.includes(searchPlayer));
 
     //選手登録削除(is_active=falseで論理削除)
     const handleDelete = () => {
         if(!selectedPlayer)return;
         if (!window.confirm("この選手を削除しますか？")) return;
 
+        //削除データ雛形
         const deleteData = {
             name: inputName,
             uniform_number: Number(inputNumber),
@@ -210,7 +235,7 @@ function PlayerRegister() {
                     method: "PUT",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(deleteData),
-                })
+                });
 
                 if(!deletePlayerRequest.ok){
                     throw new Error("選手情報が削除できませんでした。");
@@ -218,21 +243,25 @@ function PlayerRegister() {
 
                 await deletePlayerRequest.json();
                 alert("選手情報を削除しました。");
-                setInputName("");
-                setInputNumber("");
-                setInputThrowing("");
-                setInputBatting("");
-                setInputPositions([]);
-                setInputImage(null);
-                setSearchParams({});
+                getPlayers();
 
+                if(window.confirm("選手登録を続けますか？")){
+                    setInputName("");
+                    setInputNumber("");
+                    setInputThrowing("");
+                    setInputBatting("");
+                    setInputPositions([]);
+                    setInputImage(null);
+                    setSearchParams({});
+                } else {
+                    navigate("/admin");
+                }
+                
             } catch(error){
                 alert(error)
             }
         };
-
         deletePlayer();
-
     }; 
 
     return (
