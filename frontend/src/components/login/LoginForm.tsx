@@ -25,6 +25,7 @@ function LoginForm({userId,setUserId,password,setPassword,onSubmit}:LoginFormPro
                         type="text"
                         value={userId}
                         onChange={(e)=>setUserId(e.target.value)}
+                        required
                     />
                 </div>
                 <div className="w-full">
@@ -37,6 +38,7 @@ function LoginForm({userId,setUserId,password,setPassword,onSubmit}:LoginFormPro
                         type="password"
                         value={password}
                         onChange={(e)=>setPassword(e.target.value)}
+                        required
                     />
                 </div>
                 <div className="flex justify-center pt-[20px]">
