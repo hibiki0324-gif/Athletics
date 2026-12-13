@@ -4,6 +4,7 @@ import ScheduleForm from "../../components/admin/schedule/ScheduleForm";
 import ScheduleList from "../../components/admin/schedule/ScheduleList";
 import Title from "../../components/admin/schedule/Title";
 import type { MatchSummary, Season, Team } from "../../types/match";
+import { getCsrfToken } from "../../utils/csrf";
 
 
 function ScheduleEdit() {
@@ -166,7 +167,11 @@ function ScheduleEdit() {
                     /* 更新 */
                     const matchRequest = await fetch(`http://localhost:8000/matches/${selectedMatch.id}`, {
                         method: "PUT",
-                        headers: { "Content-Type": "application/json" },
+                        credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-Token": getCsrfToken(),
+                        },
                         body: JSON.stringify(matchData),
                     })
 
@@ -181,7 +186,11 @@ function ScheduleEdit() {
                     /* 新規登録 */
                     const matchRequest = await fetch("http://localhost:8000/matches", {
                         method: "POST",
-                        headers: { "Content-Type": "application/json" },
+                        credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-Token": getCsrfToken(),
+                        },
                         body: JSON.stringify(matchData),
                     })
 
@@ -198,7 +207,11 @@ function ScheduleEdit() {
                 if (isTeamsChanged) {
                     const teamsRequest = await fetch(`http://localhost:8000/matches/${matchId}/teams`,{
                         method: "PUT",
-                        headers: { "Content-Type": "application/json" },
+                        credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-Token": getCsrfToken(),
+                        },
                         body: JSON.stringify({
                             teams: [
                                 { team_id: Number(inputHomeTeamId), is_home: true },
@@ -240,6 +253,11 @@ function ScheduleEdit() {
             try{
                 const deleteMatchRequest = await fetch(`http://localhost:8000/matches/${selectedMatch.id}`,{
                     method: "DELETE",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": getCsrfToken(),
+                    },
                 })
 
                 if(!deleteMatchRequest.ok){

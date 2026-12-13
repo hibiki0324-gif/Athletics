@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { type MatchDetail, type MatchSummary, type MatchTeam } from "../../types/match";
 import type { Player } from "../../types/player";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { getCsrfToken } from "../../utils/csrf";
 
 function ResultRegister(){
 
@@ -217,7 +218,11 @@ function ResultRegister(){
 
                 const matchTeamRequest = await fetch(`http://localhost:8000/matches/${selectedMatch.id}/teams`,{
                     method:"PUT",
-                    headers:{ "Content-Type": "application/json" },
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": getCsrfToken(),
+                    },
                     body: JSON.stringify(matchTeamData),
                 });
 
@@ -252,7 +257,11 @@ function ResultRegister(){
 
                 const matchInningsRequest = await fetch(`http://localhost:8000/matches/${selectedMatch.id}/innings`,{
                     method:"PUT",
-                    headers:{ "Content-Type": "application/json" },
+                    credentials: "include",
+                    headers:{
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": getCsrfToken(),
+                    },
                     body: JSON.stringify(inningScoreData),
                 });
 
@@ -278,7 +287,11 @@ function ResultRegister(){
 
                 const matchBatteryRequest = await fetch(`http://localhost:8000/matches/${selectedMatch.id}/batteries`,{
                     method:"PUT",
-                    headers:{ "Content-Type": "application/json" },
+                    credentials: "include",
+                    headers:{
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": getCsrfToken(),
+                    },
                     body: JSON.stringify(matchBatteryData),
                 });
 
@@ -298,7 +311,11 @@ function ResultRegister(){
 
                 const matchDecisionsRequest = await fetch(`http://localhost:8000/matches/${selectedMatch.id}/pitching-decisions`,{
                     method:"PUT",
-                    headers:{ "Content-Type": "application/json" },
+                    credentials: "include",
+                    headers:{
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": getCsrfToken(),
+                    },
                     body: JSON.stringify(matchDecisionsData),
                 });
 

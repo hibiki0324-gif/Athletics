@@ -4,6 +4,7 @@ import PlayerList from "../../components/admin/players/PlayerList";
 import Title from "../../components/admin/players/Title";
 import type { Player, Position } from "../../types/player";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { getCsrfToken } from "../../utils/csrf";
 
 
 function PlayerRegister() {
@@ -139,7 +140,11 @@ function PlayerRegister() {
 
                     const playerRequest = await fetch(`http://localhost:8000/players/${selectedPlayer.id}`, {
                         method: "PUT",
-                        headers: { "Content-Type": "application/json" },
+                        credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-Token": getCsrfToken(),
+                        },
                         body: JSON.stringify(updateData),
                     })
 
@@ -154,7 +159,11 @@ function PlayerRegister() {
                     /* 新規登録 */
                     const playerRequest = await fetch("http://localhost:8000/players", {
                         method: "POST",
-                        headers: { "Content-Type": "application/json" },
+                        credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-Token": getCsrfToken(),
+                        },
                         body: JSON.stringify(playerData),
                     })
 
@@ -170,7 +179,11 @@ function PlayerRegister() {
                 /* ポジション登録は新規・更新で共通 */
                 const positionRequest = await fetch(`http://localhost:8000/players/${playerId}/positions`,{
                     method: "PUT",
-                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": getCsrfToken(),
+                    },
                     body: JSON.stringify({ position_ids: inputPositions }),
                 });
 
@@ -233,7 +246,11 @@ function PlayerRegister() {
             try{
                 const deletePlayerRequest = await fetch(`http://localhost:8000/players/${selectedPlayer?.id}`,{
                     method: "PUT",
-                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": getCsrfToken(),
+                    },
                     body: JSON.stringify(deleteData),
                 });
 
