@@ -6,6 +6,7 @@ import type { MatchSummary } from "../../types/match";
 import type { Player, Position } from "../../types/player";
 import type { BattingStatRow, LineupRow, MatchBattingStatResponse, MatchLineupResponse } from "../../types/stats";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { getCsrfToken } from "../../utils/csrf";
 
 function StatsRegister() {
 
@@ -224,7 +225,11 @@ function StatsRegister() {
             try {
                 const lineupRequest = await fetch(`http://localhost:8000/matches/${selectedId}/lineup`, {
                     method: "PUT",
-                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": getCsrfToken(),
+                    },
                     body: JSON.stringify(LineupData),
                 });
 
@@ -387,7 +392,11 @@ function StatsRegister() {
             try{
                 const battingStatRequest = await fetch(`http://localhost:8000/matches/${selectedId}/batting-stats`, {
                     method: "PUT",
-                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": getCsrfToken(),
+                    },
                     body: JSON.stringify(battingStatData),
                 });
 
