@@ -87,7 +87,7 @@ function ResultDetailCard({result,isLoading}:ResultDetailCardProps){
                 </span>
                 <p className="mt-2 text-2xl font-bold text-slate-900">
                     {result?.match_date}
-                    <span className="ml-3 text-base font-medium text-gray-600">(日)</span>{/* ここカラムは必要？ */}
+                    <span className="ml-3 text-base font-medium text-gray-600">(日)</span>
                     <span className="ml-3 text-base font-medium text-gray-600">{result?.start_time}試合開始</span>
                 </p>
                 <p className="mt-1 text-base text-gray-500">{result?.venue}</p>
