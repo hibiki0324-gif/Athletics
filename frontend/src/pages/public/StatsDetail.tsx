@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { SeasonBattingStat } from "../../types/stats";
-import type { Season } from "../../types/match";
+import type { MatchSummary, Season } from "../../types/match";
 import StatsDetailTable from "../../components/stats/StatsDetailTable";
 
 function StatsDetail() {
@@ -8,28 +8,35 @@ function StatsDetail() {
     const [seasons, setSeasons] = useState<Season[] | undefined>(undefined);
     const [seasonIsLoading, setSeasonIsLoading] = useState<boolean>(true);
 
-    useEffect(() => {
-        const fetchSeason = async () => {
-            try {
-                const seasonRes = await fetch(`http://localhost:8000/seasons`)
+    const [matches,setMatches] = useState<MatchSummary[] | undefined>(undefined);
 
-                if (!seasonRes.ok) {
-                    throw new Error("シーズン情報が取得できませんでした");
+    useEffect(()=>{
+
+        const getData = async()=>{
+            try{
+                const seasonRes =await fetch(`http://localhost:8000/seasons`);
+                const matchRes = await fetch(`http://localhost:8000/matches`);
+
+                if(!seasonRes.ok || !matchRes.ok){
+                    throw new Error("データが取得できませんでした")
                 }
 
                 const seasonData: Season[] = await seasonRes.json();
+                const matchData:MatchSummary[] = await matchRes.json();
+
                 setSeasons(seasonData);
+                setMatches(matchData);
             }
-            catch (error) {
-                alert(error);
+            catch(error){
+                alert(error)
             }
-            finally {
+            finally{
                 setSeasonIsLoading(false);
             }
         }
-        fetchSeason();
-    }, [])
+        getData();
 
+    },[])
     //selectフォームで選択したシーズンを取得
     const [selectedSeasonId, setSelectedSeasonId] = useState<number | undefined>(undefined);
 
@@ -74,6 +81,7 @@ function StatsDetail() {
         <>
             <StatsDetailTable
                 seasons={seasons}
+                matches={matches}
                 seasonIsLoading={seasonIsLoading}
                 selectedSeasonId={selectedSeasonId}
                 onChangeSeasonId={setSelectedSeasonId}

@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
-import type { Season } from "../../types/match";
+import type { MatchSummary, Season } from "../../types/match";
 import type { SeasonBattingStat } from "../../types/stats";
 import { useState } from "react";
 
 type StatsDetailProps = {
     seasons:Season[] | undefined;
+    matches:MatchSummary[] | undefined,
     seasonIsLoading:boolean;
     stats:SeasonBattingStat[] | undefined;
     statsIsLoading:boolean;
@@ -12,7 +13,7 @@ type StatsDetailProps = {
     onChangeSeasonId: (id: number) => void;
 }
 
-function StatsDetailTable({seasons,seasonIsLoading,stats,statsIsLoading,selectedSeasonId,onChangeSeasonId}:StatsDetailProps){
+function StatsDetailTable({seasons,matches,seasonIsLoading,stats,statsIsLoading,selectedSeasonId,onChangeSeasonId}:StatsDetailProps){
 
     if(seasonIsLoading){
         return <p>読み込み中...</p>
@@ -40,11 +41,24 @@ function StatsDetailTable({seasons,seasonIsLoading,stats,statsIsLoading,selected
 
     const [sortKey,setSortKey] = useState<keyof SeasonBattingStat>("games");
 
+    //今日の日付を取得し、文字列変換する
+    const now = new Date();
+    const todayStr = 
+        `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+    //未来日の試合を対象外にする
+    const playedMatches =
+        matches?.filter((match) => match.season_id === selectedSeasonId && match.match_date < todayStr);
+
+    //未来日を対象外にした試合の件数を取得
+    const seasonGameCount = playedMatches?.length ?? 0;
+    
+
     const plateAppearances = (stat: SeasonBattingStat) =>
         stat.at_bats + stat.walks + stat.hit_by_pitch + stat.sacrifice_bunts + stat.sacrifice_flies;
 
     const isQualified = (stat: SeasonBattingStat)=>
-        plateAppearances(stat) >= stat.games * 2;
+        plateAppearances(stat) >= seasonGameCount * 2;
 
     const RATE_STAT_KEYS: (keyof SeasonBattingStat)[] = [
         "batting_average",
@@ -151,7 +165,7 @@ function StatsDetailTable({seasons,seasonIsLoading,stats,statsIsLoading,selected
                                     className="border-b border-gray-100 text-slate-900 text-base hover:bg-gray-50">
                                     <td className="px-3 py-3 font-medium">{index + 1}</td>
                                     <td className="px-3 py-3 text-left">
-                                        <Link to="#" className="hover:underline">{stat.player_name}</Link>
+                                        <Link to={`/players/${stat.player_id}`} className="hover:underline">{stat.player_name}</Link>
                                     </td>
                                     <td className={`px-3 py-3 ${highlightClass("games")}`}>{stat.games}</td>
                                     <td className={`px-3 py-3 ${highlightClass("batting_average")}`}>{stat.batting_average.toFixed(3).replace(/^0/, "")}</td>
