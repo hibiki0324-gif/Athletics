@@ -3,26 +3,30 @@ import { useEffect, useState } from "react";
 import StatsCard,{ type StatsCardProps } from "../../components/stats/StatsCard";
 import Title from "../../components/stats/Title";
 import type { SeasonBattingStat, StatsRow } from "../../types/stats";
-import type { Season } from "../../types/match";
+import type { MatchSummary, Season } from "../../types/match";
 
 function Stats(){
 
     const [seasons,setSeasons] = useState<Season[] | undefined>(undefined);
     const [seasonIsLoading,setSeasonIsLoading] = useState<boolean>(true);
+    const [matches,setMatches] = useState<MatchSummary[] | undefined>(undefined);
 
     useEffect(()=>{
 
-        const fetchSeason = async()=>{
+        const getData = async()=>{
             try{
-                const seasonRes =await fetch(`http://localhost:8000/seasons`)
+                const seasonRes =await fetch(`http://localhost:8000/seasons`);
+                const matchRes = await fetch(`http://localhost:8000/matches`);
 
-                if(!seasonRes.ok){
-                    throw new Error("シーズン情報が取得できませんでした")
+                if(!seasonRes.ok || !matchRes.ok){
+                    throw new Error("データが取得できませんでした")
                 }
 
                 const seasonData: Season[] = await seasonRes.json();
+                const matchData:MatchSummary[] = await matchRes.json();
 
                 setSeasons(seasonData);
+                setMatches(matchData);
             }
             catch(error){
                 alert(error)
@@ -31,7 +35,7 @@ function Stats(){
                 setSeasonIsLoading(false);
             }
         }
-        fetchSeason();
+        getData();
 
     },[])
 
@@ -77,11 +81,23 @@ function Stats(){
         return <p className="text-center text-xl font-bold">読み込み中...</p>;
     }
 
+    //今日の日付を取得し、文字列変換する
+    const now = new Date();
+    const todayStr = 
+        `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+    //未来日の試合を対象外にする
+    const playedMatches = 
+        matches?.filter((match) => match.season_id === seasonId && match.match_date < todayStr);
+
+    //未来日を対象外にした試合の件数を取得
+    const seasonGameCount = playedMatches?.length ?? 0;
+
     const plateAppearances = (stat: SeasonBattingStat) =>
         stat.at_bats + stat.walks + stat.hit_by_pitch + stat.sacrifice_bunts + stat.sacrifice_flies;
 
     const isQualified = (stat: SeasonBattingStat)=>
-        plateAppearances(stat) >= stat.games * 2;
+        plateAppearances(stat) >= seasonGameCount * 2;
 
     const battingRanking = (
         key: keyof SeasonBattingStat,
