@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import logo from '../../assets/logo.png';
 import useAuth from '../../context/useAuth';
 
@@ -17,14 +17,59 @@ function Header() {
         navigate("/");
     };
 
+    // ヘッダーは fixed で配置し、展開時の高さ分をスペーサーで確保する。
+    // sticky のまま高さを縮めるとページ全体の高さが変わり、短いページでは
+    // スクロール位置が押し戻されて「格納→展開→格納…」とループしてカクつくため。
+    const headerRef = useRef<HTMLElement>(null);
+    const isScrolledRef = useRef(false);
+    // 子要素の transition イベントもバブリングしてくるため、実行中の数で管理する
+    const runningTransitionsRef = useRef(0);
+    const [spacerHeight, setSpacerHeight] = useState<number>(0);
+
+    useLayoutEffect(() => {
+        const header = headerRef.current;
+        if (!header) return;
+
+        // 展開状態で静止しているときだけ高さを計測する
+        const measure = () => {
+            if (isScrolledRef.current || runningTransitionsRef.current > 0) return;
+            setSpacerHeight(header.offsetHeight);
+        };
+
+        const handleTransitionStart = () => {
+            runningTransitionsRef.current += 1;
+        };
+        const handleTransitionEnd = () => {
+            runningTransitionsRef.current = Math.max(0, runningTransitionsRef.current - 1);
+            measure();
+        };
+
+        measure();
+
+        const observer = new ResizeObserver(measure);
+        observer.observe(header);
+        header.addEventListener('transitionrun', handleTransitionStart);
+        header.addEventListener('transitionend', handleTransitionEnd);
+        header.addEventListener('transitioncancel', handleTransitionEnd);
+
+        return () => {
+            observer.disconnect();
+            header.removeEventListener('transitionrun', handleTransitionStart);
+            header.removeEventListener('transitionend', handleTransitionEnd);
+            header.removeEventListener('transitioncancel', handleTransitionEnd);
+        };
+    }, []);
+
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 0);
+            const scrolled = window.scrollY > 0;
+            isScrolledRef.current = scrolled;
+            setIsScrolled(scrolled);
         };
 
         handleScroll();
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
 
         return () => {
             window.removeEventListener('scroll', handleScroll);
@@ -32,7 +77,9 @@ function Header() {
     }, []);
 
     return (
-        <div className="sticky top-0 z-50 bg-white">
+        <>
+        <div aria-hidden="true" style={{ height: spacerHeight }} />
+        <header ref={headerRef} className="fixed top-0 inset-x-0 z-50 bg-white">
 
             {/* ロゴ・ログイン */}
             <div
@@ -127,7 +174,8 @@ function Header() {
                 </ul>
             </div>
 
-        </div>
+        </header>
+        </>
     );
 }
 
