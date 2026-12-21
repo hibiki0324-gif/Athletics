@@ -17,9 +17,19 @@ function ResultCard({result,isLoading}:ResultCardProps){
         return <p className="text-center font-bold text-2xl">試合情報が取得できませんでした。</p>;
     }
 
+    //今日の日付（match_dateはタイムゾーン無しの文字列のため、Date化せず文字列同士で比較する）
+    const now = new Date();
+    const todayStr =
+        `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+    //未来日の試合を一覧表示の対象から外す
+    const resultFilter = result?.filter((match)=>(
+        String(match.match_date) < todayStr
+    ));
+    
     return(
         <>
-            {result.map((match) => {
+            {resultFilter.map((match) => {
                 const myTeam = match.teams.find((team) => team.team_name === "アスレチックス");
                 const opponentTeam = match.teams.find((team) => team.team_name !== "アスレチックス");
 

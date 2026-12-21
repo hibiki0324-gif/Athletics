@@ -87,7 +87,6 @@ function Result(){
     const totalPages = 
         Math.ceil((resultsOrder?.length ?? 0)/PAGE_SIZE);
 
-    //
     const pagedResult = 
         resultsOrder?.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
