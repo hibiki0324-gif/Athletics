@@ -2,7 +2,7 @@ import ResultRegisterForm from "../../components/admin/results/ResultRegisterFor
 import ResultList from "../../components/admin/results/ResultList";
 import Title from "../../components/admin/results/Title";
 import { useEffect, useState } from "react";
-import { type MatchDetail, type MatchSummary, type MatchTeam } from "../../types/match";
+import { type BatteryRow, type MatchDetail, type MatchSummary, type MatchTeam } from "../../types/match";
 import type { Player } from "../../types/player";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { getCsrfToken } from "../../utils/csrf";
@@ -69,12 +69,67 @@ function ResultRegister(){
     const [awayTeamScore,setAwayTeamScore] = useState<number | undefined>(undefined);
     const [myInnings, setMyInnings] = useState<number[]>([0,0,0,0,0,0,0]);
     const [awayInnings, setAwayInnings] = useState<number[]>([0,0,0,0,0,0,0]);
+    const [batteryRow,setBatteryRow] = useState<BatteryRow[] | undefined>(undefined);
     const [pitcherId,setPitcherId] = useState<number | undefined>(undefined);
     const [catcherId,setCatcherId] = useState<number | undefined>(undefined);
+    const [entryInning,setEntryInning] = useState<number | undefined>(1);
     const [winPitcherId, setWinPitcherId] = useState<number | undefined>(undefined);
     const [lossPitcherId, setLossPitcherId] = useState<number | undefined>(undefined);
     const [savePitcherId, setSavePitcherId] = useState<number | undefined>(undefined);
     const [selectedMatch,setSelectedMatch] = useState<MatchDetail | undefined>(undefined);
+
+    //sequence_noの自動計算（削除後も重複しないよう、現在の最大値+1で計算）
+    const nextSequenceNo =
+        batteryRow && batteryRow.length > 0
+            ? Math.max(...batteryRow.map((row) => row.sequence_no)) + 1 : 1;
+
+    //+バッテリー交代を追加ボタンイベント（重複チェック→前の行のexit_inningを閉じる→行を追加→フォームを空にする）
+    const createBatteryRow = () => {
+        //必須チェック：空のまま行を追加できないようにする（+バッテリー交代を追加はtype="button"のためHTMLのrequiredが効かない）
+        if(pitcherId === undefined || catcherId === undefined || entryInning === undefined){
+            alert("投手・捕手・出場回は必須です。");
+            return;
+        }
+
+        if(pitcherId === catcherId){
+            alert("投手と捕手に同じ選手は選べません。");
+            return;
+        }
+
+        //範囲チェック
+        if(entryInning < 1 || entryInning > 7){
+            alert("出場回は1〜7の範囲で入力して下さい。");
+            return;
+        }
+
+        //出場中（exit_inning未設定）の行があれば、新しい行のentry_inningで退場回を自動で閉じる
+        //（投手のみ・捕手のみの交代でも、残留する側は新しい行にそのまま引き継がれる想定）
+        const closedBatteryRow =
+            (batteryRow ?? []).map((row) => {
+                if(row.exit_inning === null){
+                    return { ...row, exit_inning: entryInning };
+                }
+                return row;
+            });
+
+        const newRow: BatteryRow = {
+            pitcher_id: pitcherId,
+            catcher_id: catcherId,
+            sequence_no: nextSequenceNo,
+            entry_inning: entryInning,
+            exit_inning: null,
+        };
+
+        setBatteryRow([...closedBatteryRow, newRow]);
+        setPitcherId(undefined);
+        setCatcherId(undefined);
+        setEntryInning(undefined);
+    }
+
+    //行削除ボタンイベント
+    const deleteBatteryRow = (index: number) => {
+        setBatteryRow(batteryRow?.filter((_, i) => i !== index));
+    }
 
     //クエリパラメータ取得
     const [searchParams,setSearchParams] = useSearchParams();
@@ -136,12 +191,20 @@ function ResultRegister(){
         });
         setAwayInnings(newAwayInnings);
 
-        //バッテリー(自チーム分のみ)
-        const myBattery = selectedMatch.batteries.find((battery)=>battery.match_team_id === myTeam.id);
-        if(myBattery){
-            setPitcherId(myBattery.pitcher_id);
-            setCatcherId(myBattery.catcher_id);
-        }
+        //バッテリー(自チーム分のみ、sequence_no順に全行反映)
+        const myBatteries = selectedMatch.batteries
+            .filter((battery)=>battery.match_team_id === myTeam.id)
+            .sort((a,b)=>a.sequence_no - b.sequence_no);
+
+        const convertedBatteryRow:BatteryRow[] = myBatteries.map((battery)=>({
+            pitcher_id: battery.pitcher_id,
+            catcher_id: battery.catcher_id,
+            sequence_no: battery.sequence_no,
+            entry_inning: battery.entry_inning,
+            exit_inning: battery.exit_inning,
+        }));
+
+        setBatteryRow(convertedBatteryRow);
 
         //責任投手
         const winDecision = selectedMatch.pitching_decisions.find((decision)=>decision.decision === "WIN");
@@ -160,8 +223,10 @@ function ResultRegister(){
         setAwayTeamScore(undefined);
         setMyInnings([0,0,0,0,0,0,0]);
         setAwayInnings([0,0,0,0,0,0,0]);
+        setBatteryRow(undefined);
         setPitcherId(undefined);
         setCatcherId(undefined);
+        setEntryInning(1);
         setWinPitcherId(undefined);
         setLossPitcherId(undefined);
         setSavePitcherId(undefined);
@@ -274,15 +339,13 @@ function ResultRegister(){
                 //バッテリー登録（自チーム分のみ）
                 const matchBatteryData = {
                     match_team_id:myMatchTeamId,
-                    batteries:[
-                        {
-                            pitcher_id:pitcherId,
-                            catcher_id: catcherId,
-                            sequence_no: 1,
-                            entry_inning: 1,
-                            exit_inning: null
-                        }
-                    ]
+                    batteries: (batteryRow ?? []).map((row)=>({
+                        pitcher_id: row.pitcher_id,
+                        catcher_id: row.catcher_id,
+                        sequence_no: row.sequence_no,
+                        entry_inning: row.entry_inning,
+                        exit_inning: row.exit_inning,
+                    })),
                 };
 
                 const matchBatteryRequest = await fetch(`http://localhost:8000/matches/${selectedMatch.id}/batteries`,{
@@ -363,10 +426,15 @@ function ResultRegister(){
                     setMyInnings={setMyInnings}
                     awayInnings={awayInnings}
                     setAwayInnings={setAwayInnings}
+                    batteryRow={batteryRow}
                     pitcherId={pitcherId}
                     setPitcherId={setPitcherId}
                     catcherId={catcherId}
                     setCatcherId={setCatcherId}
+                    entryInning={entryInning}
+                    setEntryInning={setEntryInning}
+                    createBatteryRow={createBatteryRow}
+                    deleteBatteryRow={deleteBatteryRow}
                     winPitcherId={winPitcherId}
                     setWinPitcherId={setWinPitcherId}
                     lossPitcherId={lossPitcherId}
