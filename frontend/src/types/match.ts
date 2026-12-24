@@ -74,6 +74,14 @@ export type Battery = {
     exit_inning: number | null;
 };
 
+export type BatteryRow = {
+    pitcher_id: number | undefined;
+    catcher_id: number | undefined;
+    sequence_no: number;
+    entry_inning: number | undefined;
+    exit_inning: number | null;
+};
+
 export type PitchingDecision = {
     id: number;
     match_id: number;

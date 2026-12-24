@@ -1,6 +1,6 @@
 
 import { useSearchParams } from "react-router-dom";
-import type { MatchDetail, MatchSummary } from "../../../types/match";
+import type { BatteryRow, MatchDetail, MatchSummary } from "../../../types/match";
 import type { Player } from "../../../types/player";
 
 type ResultRegisterProps ={
@@ -17,10 +17,15 @@ type ResultRegisterProps ={
     setMyInnings:(value:number[])=>void,
     awayInnings:number[],
     setAwayInnings:(value:number[])=>void,
+    batteryRow:BatteryRow[] | undefined,
     pitcherId:number | undefined,
     setPitcherId:(value:number)=>void,
     catcherId:number | undefined,
     setCatcherId:(value:number)=>void,
+    entryInning:number | undefined,
+    setEntryInning:(value:number)=>void,
+    createBatteryRow:()=>void,
+    deleteBatteryRow:(index:number)=>void,
     winPitcherId:number | undefined,
     setWinPitcherId:(value:number)=>void,
     lossPitcherId:number | undefined,
@@ -43,10 +48,15 @@ function ResultRegisterForm({
     setMyInnings,
     awayInnings,
     setAwayInnings,
+    batteryRow,
     pitcherId,
     setPitcherId,
     catcherId,
     setCatcherId,
+    entryInning,
+    setEntryInning,
+    createBatteryRow,
+    deleteBatteryRow,
     winPitcherId,
     setWinPitcherId,
     lossPitcherId,
@@ -249,43 +259,103 @@ function ResultRegisterForm({
                             </div>
                         </div>
                         <div className="flex flex-col gap-3 border-t border-gray-100 pt-6">
-                            <h2 className="text-base font-bold text-slate-900">バッテリー・責任投手</h2>
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="flex flex-col gap-2">
-                                    <label className="text-sm font-bold text-gray-600" htmlFor="pitcher">投手</label>
-                                    <select
-                                        className="w-full h-10 px-3 border border-gray-300 rounded-md"
-                                        id="pitcher"
-                                        required
-                                        value={pitcherId ?? ""}
-                                        onChange={(e)=>setPitcherId(Number(e.target.value))}
-                                    >
-                                        <option value="" disabled>選択してください</option>
-                                        {players?.map((player)=>(
-                                            <option key={player.id} value={player.id}>
-                                                {player.name}
-                                            </option>
+                            <h2 className="text-base font-bold text-slate-900">バッテリー</h2>
+                            <div className="overflow-x-auto max-w-full">
+                                <table className="w-full border-collapse text-base text-center">
+                                    <thead>
+                                        <tr className="bg-gray-400">
+                                            <th className="w-48 px-2 py-2 text-white font-semibold border border-gray-200 whitespace-nowrap">投手</th>
+                                            <th className="w-48 px-2 py-2 text-white font-semibold border border-gray-200 whitespace-nowrap">捕手</th>
+                                            <th className="px-2 py-2 text-white font-semibold border border-gray-200 whitespace-nowrap">出場回</th>
+                                            <th className="px-2 py-2 text-white font-semibold border border-gray-200 whitespace-nowrap">交代回</th>
+                                            <th className="w-16 px-2 py-2 text-white font-semibold border border-gray-200 whitespace-nowrap">削除</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {batteryRow?.map((row,index)=>(
+                                            <tr key={index}
+                                                className="border-b border-gray-200 h-10"
+                                            >
+                                                <td className="w-58 p-1 border border-gray-200 whitespace-nowrap">
+                                                    {players?.find((player)=>player.id === row.pitcher_id)?.name}
+                                                </td>
+                                                <td className="w-58 p-1 border border-gray-200 whitespace-nowrap">
+                                                    {players?.find((player)=>player.id === row.catcher_id)?.name}
+                                                </td>
+                                                <td className="p-1 border border-gray-200 whitespace-nowrap">
+                                                    {row.entry_inning}
+                                                </td>
+                                                <td className="p-1 border border-gray-200 whitespace-nowrap">
+                                                    {row.exit_inning}
+                                                </td>
+                                                <td className="p-1 border border-gray-200 whitespace-nowrap">
+                                                    <button
+                                                        type="button"
+                                                        className="px-2 py-1 text-sm text-white bg-red-500 rounded-md hover:bg-red-600"
+                                                        onClick={()=>deleteBatteryRow(index)}
+                                                    >
+                                                        削除
+                                                    </button>
+                                                </td>
+                                            </tr>
                                         ))}
-                                    </select>
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                    <label className="text-sm font-bold text-gray-600" htmlFor="catcher">捕手</label>
-                                    <select
-                                        className="w-full h-10 px-3 border border-gray-300 rounded-md"
-                                        id="catcher"
-                                        required
-                                        value={catcherId ?? ""}
-                                        onChange={(e)=>setCatcherId(Number(e.target.value))}
-                                    >
-                                        <option value="" disabled>選択してください</option>
-                                        {players?.map((player)=>(
-                                            <option key={player.id} value={player.id}>
-                                                {player.name}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>
+
+                                        <tr className="border-b border-gray-200 h-10">
+                                            <td className="w-58 p-1 border border-gray-200 whitespace-nowrap">
+                                                <select
+                                                    className="w-full h-9 px-2 border border-gray-300 rounded-md text-sm"
+                                                    value={pitcherId ?? ""}
+                                                    onChange={(e)=>setPitcherId(Number(e.target.value))}
+                                                >
+                                                    <option value="">選択して下さい</option>
+                                                    {players?.map((player)=>(
+                                                        <option key={player.id} value={player.id}>
+                                                            {player.name}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                            </td>
+                                            <td className="w-58 p-1 border border-gray-200 whitespace-nowrap">
+                                                <select
+                                                    className="w-full h-9 px-2 border border-gray-300 rounded-md text-sm"
+                                                    value={catcherId ?? ""}
+                                                    onChange={(e)=>setCatcherId(Number(e.target.value))}
+                                                >
+                                                    <option value="">選択して下さい</option>
+                                                    {players?.map((player)=>(
+                                                        <option key={player.id} value={player.id}>
+                                                            {player.name}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                            </td>
+                                            <td className="p-1 border border-gray-200 whitespace-nowrap">
+                                                <input
+                                                    className="w-16 h-9 px-2 border border-gray-300 rounded-md text-sm text-center"
+                                                    type="number"
+                                                    min={1}
+                                                    max={7}
+                                                    value={entryInning ?? ""}
+                                                    onChange={(e)=>setEntryInning(Number(e.target.value))}
+                                                />
+                                            </td>
+                                            <td className="p-1 border border-gray-200 whitespace-nowrap"></td>
+                                            <td className="p-1 border border-gray-200 whitespace-nowrap"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
+                            {/* バッテリー交代を追加clickで行を追加 */}
+                            <button
+                                className="self-start px-4 py-2 text-base text-gray-600 border border-dashed border-gray-400 rounded-md hover:bg-gray-50"
+                                type="button"
+                                onClick={createBatteryRow}
+                            >
+                                +バッテリー交代を追加
+                            </button>
+                        </div>
+                        <div className="flex flex-col gap-3 border-t border-gray-100 pt-6">
+                            <h2 className="text-base font-bold text-slate-900">責任投手</h2>
                             <div className="grid grid-cols-3 gap-4">
                                 <div className="flex flex-col gap-2">
                                     <label className="text-sm font-bold text-gray-600" htmlFor="winPitcher">勝利投手</label>
