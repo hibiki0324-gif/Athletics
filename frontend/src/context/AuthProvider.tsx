@@ -1,5 +1,6 @@
 import { createContext, useEffect, useState, type ReactNode } from "react";
 import type { AuthContextValue } from "../types/context";
+import { API_BASE_URL } from "../utils/api";
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
@@ -15,7 +16,7 @@ function AuthProvider({children}:{children:ReactNode}){
         const checkLoginStatus = async()=>{
                 try{
                     const response = 
-                        await fetch("http://localhost:8000/auth/me", {
+                        await fetch(`${API_BASE_URL}/auth/me`, {
                             credentials: "include",
                     });
 

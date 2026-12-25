@@ -4,6 +4,7 @@ import LoginForm from "../../components/login/LoginForm";
 import Title from "../../components/login/Title";
 import useAuth from "../../context/useAuth";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../../utils/api";
 
 function Login() {
 
@@ -24,7 +25,7 @@ function Login() {
 
         const loginPost = async () => {
             try {
-                const res = await fetch("http://localhost:8000/auth/login", {
+                const res = await fetch(`${API_BASE_URL}/auth/login`, {
                     method: "POST",
                     credentials: "include",
                     headers: { "Content-Type": "application/json" },

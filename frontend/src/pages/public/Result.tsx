@@ -7,6 +7,7 @@ import Title from "../../components/results/Title";
 import { type MatchSummary, type Season } from "../../types/match";
 import { useEffect, useState } from "react";
 import { getMatchResult } from "../../utils/matchResult";
+import { API_BASE_URL } from "../../utils/api";
 
 function Result(){
 
@@ -16,7 +17,7 @@ function Result(){
 
         const getSeasons = async()=>{
             try{
-                const resSeason = await fetch(`http://localhost:8000/seasons`);
+                const resSeason = await fetch(`${API_BASE_URL}/seasons`);
 
                 if(!resSeason.ok){
                     throw new Error("シーズン情報の取得に失敗しました。");
@@ -39,7 +40,7 @@ function Result(){
 
         const fetchMatch = async()=>{
             try{
-                const response = await fetch(`http://localhost:8000/matches`);
+                const response = await fetch(`${API_BASE_URL}/matches`);
 
                 if(!response.ok){
                     throw new Error("試合情報の取得に失敗しました。");

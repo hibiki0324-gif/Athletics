@@ -5,6 +5,7 @@ import Title from "../../components/admin/players/Title";
 import type { Player, Position } from "../../types/player";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { getCsrfToken } from "../../utils/csrf";
+import { API_BASE_URL } from "../../utils/api";
 
 
 function PlayerRegister() {
@@ -16,7 +17,7 @@ function PlayerRegister() {
 
         const getPositions = async()=>{
             try{
-                const positionResponse = await fetch("http://localhost:8000/positions");
+                const positionResponse = await fetch(`${API_BASE_URL}/positions`);
 
                 if(!positionResponse.ok){
                     throw new Error("ポジションデータの取得に失敗しました。");
@@ -39,7 +40,7 @@ function PlayerRegister() {
 
     const getPlayers = async()=>{
         try{
-            const playerResponse = await fetch("http://localhost:8000/players");
+            const playerResponse = await fetch(`${API_BASE_URL}/players`);
 
             if(!playerResponse.ok){
                 throw new Error("選手情報を取得できませんでした。");
@@ -138,7 +139,7 @@ function PlayerRegister() {
                         is_active: selectedPlayer.is_active,
                     }
 
-                    const playerRequest = await fetch(`http://localhost:8000/players/${selectedPlayer.id}`, {
+                    const playerRequest = await fetch(`${API_BASE_URL}/players/${selectedPlayer.id}`, {
                         method: "PUT",
                         credentials: "include",
                         headers: {
@@ -157,7 +158,7 @@ function PlayerRegister() {
 
                 } else {
                     /* 新規登録 */
-                    const playerRequest = await fetch("http://localhost:8000/players", {
+                    const playerRequest = await fetch(`${API_BASE_URL}/players`, {
                         method: "POST",
                         credentials: "include",
                         headers: {
@@ -177,7 +178,7 @@ function PlayerRegister() {
                 }
 
                 /* ポジション登録は新規・更新で共通 */
-                const positionRequest = await fetch(`http://localhost:8000/players/${playerId}/positions`,{
+                const positionRequest = await fetch(`${API_BASE_URL}/players/${playerId}/positions`,{
                     method: "PUT",
                     credentials: "include",
                     headers: {
@@ -244,7 +245,7 @@ function PlayerRegister() {
         const deletePlayer = async() => {
 
             try{
-                const deletePlayerRequest = await fetch(`http://localhost:8000/players/${selectedPlayer?.id}`,{
+                const deletePlayerRequest = await fetch(`${API_BASE_URL}/players/${selectedPlayer?.id}`,{
                     method: "PUT",
                     credentials: "include",
                     headers: {

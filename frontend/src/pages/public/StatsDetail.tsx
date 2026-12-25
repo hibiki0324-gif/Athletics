@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { SeasonBattingStat } from "../../types/stats";
 import type { MatchSummary, Season } from "../../types/match";
 import StatsDetailTable from "../../components/stats/StatsDetailTable";
+import { API_BASE_URL } from "../../utils/api";
 
 function StatsDetail() {
 
@@ -14,8 +15,8 @@ function StatsDetail() {
 
         const getData = async()=>{
             try{
-                const seasonRes =await fetch(`http://localhost:8000/seasons`);
-                const matchRes = await fetch(`http://localhost:8000/matches`);
+                const seasonRes =await fetch(`${API_BASE_URL}/seasons`);
+                const matchRes = await fetch(`${API_BASE_URL}/matches`);
 
                 if(!seasonRes.ok || !matchRes.ok){
                     throw new Error("データが取得できませんでした")
@@ -57,7 +58,7 @@ function StatsDetail() {
         const fetchBattingStat = async()=>{
             setStatsIsLoading(true);
             try{
-                const statsRes = await fetch(`http://localhost:8000/seasons/${selectedSeasonId}/batting-stats`)
+                const statsRes = await fetch(`${API_BASE_URL}/seasons/${selectedSeasonId}/batting-stats`)
 
                 if(!statsRes.ok){
                     throw new Error("打撃成績情報が取得できません。");
