@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import main from '../../assets/mainvisual.png'
 import type { MatchSummary, MatchTeamInnings } from '../../types/match';
+import { API_BASE_URL } from "../../utils/api";
 
 function MainVisual() {
 
@@ -15,7 +16,7 @@ function MainVisual() {
                 setLoading(true);
                 setError(false);
 
-                const resMatches = await fetch("http://localhost:8000/matches");
+                const resMatches = await fetch(`${API_BASE_URL}/matches`);
 
                 if(!resMatches.ok){
                     throw new Error("試合結果の取得に失敗しました。");
@@ -57,7 +58,7 @@ function MainVisual() {
         const getLastMatchScore = async()=>{
             try{
                 const resMatchScore = 
-                    await fetch(`http://localhost:8000/matches/${lastMatchId}/innings`);
+                    await fetch(`${API_BASE_URL}/matches/${lastMatchId}/innings`);
 
                 if(!resMatchScore.ok){
                     throw new Error("スコア情報の取得に失敗しました。");

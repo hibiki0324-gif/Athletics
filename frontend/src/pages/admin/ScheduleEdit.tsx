@@ -5,6 +5,7 @@ import ScheduleList from "../../components/admin/schedule/ScheduleList";
 import Title from "../../components/admin/schedule/Title";
 import type { MatchSummary, Season, Team } from "../../types/match";
 import { getCsrfToken } from "../../utils/csrf";
+import { API_BASE_URL } from "../../utils/api";
 
 
 function ScheduleEdit() {
@@ -16,8 +17,8 @@ function ScheduleEdit() {
     useEffect(()=>{
         const getData = async()=>{
             try{
-                const seasonResponse = await fetch("http://localhost:8000/seasons");
-                const teamResponse = await fetch("http://localhost:8000/teams");
+                const seasonResponse = await fetch(`${API_BASE_URL}/seasons`);
+                const teamResponse = await fetch(`${API_BASE_URL}/teams`);
 
                 if(!seasonResponse.ok || !teamResponse.ok){
                     throw new Error("初回データの取得に失敗しました。");
@@ -42,7 +43,7 @@ function ScheduleEdit() {
 
     const getMatches = async()=>{
         try{
-            const matchResponse = await fetch("http://localhost:8000/matches");
+            const matchResponse = await fetch(`${API_BASE_URL}/matches`);
 
             if(!matchResponse.ok){
                 throw new Error("試合日程を取得できませんでした。");
@@ -165,7 +166,7 @@ function ScheduleEdit() {
 
                 if (selectedMatch) {
                     /* 更新 */
-                    const matchRequest = await fetch(`http://localhost:8000/matches/${selectedMatch.id}`, {
+                    const matchRequest = await fetch(`${API_BASE_URL}/matches/${selectedMatch.id}`, {
                         method: "PUT",
                         credentials: "include",
                         headers: {
@@ -184,7 +185,7 @@ function ScheduleEdit() {
 
                 } else {
                     /* 新規登録 */
-                    const matchRequest = await fetch("http://localhost:8000/matches", {
+                    const matchRequest = await fetch(`${API_BASE_URL}/matches`, {
                         method: "POST",
                         credentials: "include",
                         headers: {
@@ -205,7 +206,7 @@ function ScheduleEdit() {
 
                 /* 対戦チーム登録は新規、またはチームが変わった時のみ */
                 if (isTeamsChanged) {
-                    const teamsRequest = await fetch(`http://localhost:8000/matches/${matchId}/teams`,{
+                    const teamsRequest = await fetch(`${API_BASE_URL}/matches/${matchId}/teams`,{
                         method: "PUT",
                         credentials: "include",
                         headers: {
@@ -251,7 +252,7 @@ function ScheduleEdit() {
         const deleteMatch = async() => {
 
             try{
-                const deleteMatchRequest = await fetch(`http://localhost:8000/matches/${selectedMatch.id}`,{
+                const deleteMatchRequest = await fetch(`${API_BASE_URL}/matches/${selectedMatch.id}`,{
                     method: "DELETE",
                     credentials: "include",
                     headers: {

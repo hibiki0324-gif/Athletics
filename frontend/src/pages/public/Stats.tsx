@@ -4,6 +4,7 @@ import StatsCard,{ type StatsCardProps } from "../../components/stats/StatsCard"
 import Title from "../../components/stats/Title";
 import type { SeasonBattingStat, StatsRow } from "../../types/stats";
 import type { MatchSummary, Season } from "../../types/match";
+import { API_BASE_URL } from "../../utils/api";
 
 function Stats(){
 
@@ -15,8 +16,8 @@ function Stats(){
 
         const getData = async()=>{
             try{
-                const seasonRes =await fetch(`http://localhost:8000/seasons`);
-                const matchRes = await fetch(`http://localhost:8000/matches`);
+                const seasonRes =await fetch(`${API_BASE_URL}/seasons`);
+                const matchRes = await fetch(`${API_BASE_URL}/matches`);
 
                 if(!seasonRes.ok || !matchRes.ok){
                     throw new Error("データが取得できませんでした")
@@ -58,7 +59,7 @@ function Stats(){
         const fetchStats = async()=>{
 
             try{
-                const statsRes = await fetch(`http://localhost:8000/seasons/${seasonId}/batting-stats`)
+                const statsRes = await fetch(`${API_BASE_URL}/seasons/${seasonId}/batting-stats`)
 
                 if(!statsRes.ok){
                     throw new Error("シーズン情報が取得できませんでした")

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { API_BASE_URL } from "../../utils/api";
 
 type MatchTeam = {
     id: number;
@@ -30,7 +31,7 @@ function NextGame() {
                 setError(false);
 
                 const response = await fetch(
-                    "http://localhost:8000/matches"
+                    `${API_BASE_URL}/matches`
                 );
 
                 if (!response.ok) {
