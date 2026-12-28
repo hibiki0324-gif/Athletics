@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { API_BASE_URL } from "../../utils/api";
 // 管理者用の編集ボタンを有効化する時に使用
 // import { Link } from "react-router-dom";
 
@@ -44,7 +45,7 @@ function Schedule() {
 
             try {
                 const response = await fetch(
-                    "http://localhost:8000/matches",
+                    `${API_BASE_URL}/matches`,
                     { signal: controller.signal },
                 );
 

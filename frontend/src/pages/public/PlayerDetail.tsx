@@ -4,6 +4,7 @@ import PlayerDetailCard from "../../components/players/PlayerDetailCard";
 import type { Player } from "../../types/player";
 import type { Season } from "../../types/match";
 import type { SeasonBattingStat, SeasonStatsRow } from "../../types/stats";
+import { API_BASE_URL } from "../../utils/api";
 
 function PlayerDetail(){
     //選手データ取得
@@ -13,7 +14,7 @@ function PlayerDetail(){
     useEffect(() => {
         const getPlayers = async()=>{
             try{
-                const resPlayers = await fetch(`http://localhost:8000/players/${id}`);
+                const resPlayers = await fetch(`${API_BASE_URL}/players/${id}`);
 
                 if(!resPlayers.ok){
                     const resPlayersError = await resPlayers.json();
@@ -36,7 +37,7 @@ function PlayerDetail(){
     useEffect(()=>{
         const getSeasons = async()=>{
             try{
-                const resSeasons = await fetch(`http://localhost:8000/seasons`);
+                const resSeasons = await fetch(`${API_BASE_URL}/seasons`);
 
                 if(!resSeasons.ok){
                     const resSeasonsError = await resSeasons.json();
@@ -64,7 +65,7 @@ function PlayerDetail(){
             try{
                 const rows = await Promise.all(
                     seasons.map(async (season) => {
-                        const resBattingStats = await fetch(`http://localhost:8000/seasons/${season.id}/batting-stats`);
+                        const resBattingStats = await fetch(`${API_BASE_URL}/seasons/${season.id}/batting-stats`);
 
                         if(!resBattingStats.ok){
                             throw new Error("成績の取得に失敗しました。");

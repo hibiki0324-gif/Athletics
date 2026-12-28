@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import logo from '../../assets/logo.png';
 import useAuth from '../../context/useAuth';
+import { API_BASE_URL } from '../../utils/api';
 
 function Header() {
     const [isScrolled, setIsScrolled] = useState<boolean>(false);
@@ -9,7 +10,7 @@ function Header() {
     const navigate = useNavigate();
 
     const handleLogout = async () => {
-        await fetch("http://localhost:8000/auth/logout", {
+        await fetch(`${API_BASE_URL}/auth/logout`, {
             method: "POST",
             credentials: "include",
         });

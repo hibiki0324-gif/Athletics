@@ -7,6 +7,7 @@ import type { Player, Position } from "../../types/player";
 import type { BattingStatRow, LineupRow, MatchBattingStatResponse, MatchLineupResponse } from "../../types/stats";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { getCsrfToken } from "../../utils/csrf";
+import { API_BASE_URL } from "../../utils/api";
 
 function StatsRegister() {
 
@@ -22,9 +23,9 @@ function StatsRegister() {
 
         const getFetch = async () => {
             try {
-                const resResults = await fetch(`http://localhost:8000/matches`);
-                const resPlayers = await fetch(`http://localhost:8000/players`);
-                const resPositions = await fetch(`http://localhost:8000/positions`);
+                const resResults = await fetch(`${API_BASE_URL}/matches`);
+                const resPlayers = await fetch(`${API_BASE_URL}/players`);
+                const resPositions = await fetch(`${API_BASE_URL}/positions`);
 
                 if (!resResults.ok || !resPlayers.ok || !resPositions.ok) {
                     throw new Error("試合情報を取得できませんでした。");
@@ -176,7 +177,7 @@ function StatsRegister() {
         const getLineupRow = async () => {
 
             try {
-                const resLineup = await fetch(`http://localhost:8000/matches/${selectedId}/lineup`);
+                const resLineup = await fetch(`${API_BASE_URL}/matches/${selectedId}/lineup`);
 
                 if (!resLineup.ok) {
                     const lineupErrorData = await resLineup.json();
@@ -223,7 +224,7 @@ function StatsRegister() {
 
         const putFetch = async () => {
             try {
-                const lineupRequest = await fetch(`http://localhost:8000/matches/${selectedId}/lineup`, {
+                const lineupRequest = await fetch(`${API_BASE_URL}/matches/${selectedId}/lineup`, {
                     method: "PUT",
                     credentials: "include",
                     headers: {
@@ -286,7 +287,7 @@ function StatsRegister() {
 
         const getBattingFetch = async () => {
             try {
-                const battingStatRes = await fetch(`http://localhost:8000/matches/${selectedId}/batting-stats`);
+                const battingStatRes = await fetch(`${API_BASE_URL}/matches/${selectedId}/batting-stats`);
 
                 if (!battingStatRes.ok) {
                     throw new Error("成績が取得できませんでした。");
@@ -390,7 +391,7 @@ function StatsRegister() {
 
         const statPutFetch = async() => {
             try{
-                const battingStatRequest = await fetch(`http://localhost:8000/matches/${selectedId}/batting-stats`, {
+                const battingStatRequest = await fetch(`${API_BASE_URL}/matches/${selectedId}/batting-stats`, {
                     method: "PUT",
                     credentials: "include",
                     headers: {

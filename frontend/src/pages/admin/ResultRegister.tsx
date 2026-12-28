@@ -6,6 +6,7 @@ import { type BatteryRow, type MatchDetail, type MatchSummary, type MatchTeam } 
 import type { Player } from "../../types/player";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { getCsrfToken } from "../../utils/csrf";
+import { API_BASE_URL } from "../../utils/api";
 
 function ResultRegister(){
 
@@ -18,7 +19,7 @@ function ResultRegister(){
 
     const getResults = async()=>{
         try{
-            const resultRes = await fetch(`http://localhost:8000/matches`);
+            const resultRes = await fetch(`${API_BASE_URL}/matches`);
             if(!resultRes.ok){
                 throw new Error("試合結果一覧が取得できませんでした。");
             }
@@ -47,7 +48,7 @@ function ResultRegister(){
     useEffect(()=>{
         const getPlayers = async()=>{
             try{
-                const playerRes = await fetch("http://localhost:8000/players");
+                const playerRes = await fetch(`${API_BASE_URL}/players`);
 
                 if(!playerRes.ok){
                     throw new Error("選手情報を取得できませんでした。");
@@ -144,7 +145,7 @@ function ResultRegister(){
 
         const selectedMatchData = async()=>{
             try{
-                const selectedMatchRes = await fetch(`http://localhost:8000/matches/${selectedId}`);
+                const selectedMatchRes = await fetch(`${API_BASE_URL}/matches/${selectedId}`);
 
                 if(!selectedMatchRes.ok){
                     throw new Error("試合情報の取得に失敗しました");
@@ -281,7 +282,7 @@ function ResultRegister(){
                     ],
                 };
 
-                const matchTeamRequest = await fetch(`http://localhost:8000/matches/${selectedMatch.id}/teams`,{
+                const matchTeamRequest = await fetch(`${API_BASE_URL}/matches/${selectedMatch.id}/teams`,{
                     method:"PUT",
                     credentials: "include",
                     headers: {
@@ -320,7 +321,7 @@ function ResultRegister(){
                     ]
                 };
 
-                const matchInningsRequest = await fetch(`http://localhost:8000/matches/${selectedMatch.id}/innings`,{
+                const matchInningsRequest = await fetch(`${API_BASE_URL}/matches/${selectedMatch.id}/innings`,{
                     method:"PUT",
                     credentials: "include",
                     headers:{
@@ -348,7 +349,7 @@ function ResultRegister(){
                     })),
                 };
 
-                const matchBatteryRequest = await fetch(`http://localhost:8000/matches/${selectedMatch.id}/batteries`,{
+                const matchBatteryRequest = await fetch(`${API_BASE_URL}/matches/${selectedMatch.id}/batteries`,{
                     method:"PUT",
                     credentials: "include",
                     headers:{
@@ -372,7 +373,7 @@ function ResultRegister(){
 
                 const matchDecisionsData = { decisions };
 
-                const matchDecisionsRequest = await fetch(`http://localhost:8000/matches/${selectedMatch.id}/pitching-decisions`,{
+                const matchDecisionsRequest = await fetch(`${API_BASE_URL}/matches/${selectedMatch.id}/pitching-decisions`,{
                     method:"PUT",
                     credentials: "include",
                     headers:{

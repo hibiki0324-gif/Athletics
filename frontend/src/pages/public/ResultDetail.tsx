@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import ResultDetailCard from "../../components/results/ResultDetailCard";
 import type { MatchDetail } from "../../types/match";
 import { useParams } from "react-router-dom";
+import { API_BASE_URL } from "../../utils/api";
 
 function ResultDetail(){
 
@@ -12,7 +13,7 @@ function ResultDetail(){
     useEffect(() => {
         const fetchMatchDetail = async()=>{
             try{
-                const response = await fetch(`http://localhost:8000/matches/${id}`);
+                const response = await fetch(`${API_BASE_URL}/matches/${id}`);
 
                 if(!response.ok){
                     throw new Error("試合情報の取得に失敗しました。")
