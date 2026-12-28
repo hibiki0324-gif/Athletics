@@ -34,7 +34,15 @@ from routers.season_pitching_decisions import (
 )
 
 
-app = FastAPI(title="Athletics API")
+#本番(production)ではSwagger UI(/docs)等を無効化する
+IS_PRODUCTION = os.getenv("ENVIRONMENT", "development") == "production"
+
+app = FastAPI(
+    title="Athletics API",
+    docs_url=None if IS_PRODUCTION else "/docs",
+    redoc_url=None if IS_PRODUCTION else "/redoc",
+    openapi_url=None if IS_PRODUCTION else "/openapi.json",
+)
 
 CORS_ALLOW_ORIGINS = os.getenv("CORS_ALLOW_ORIGINS", "http://localhost:5173").split(",")
 

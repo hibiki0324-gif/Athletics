@@ -1,0 +1,15 @@
+{$DOMAIN} {
+	encode gzip
+
+	# /api/* はbackendへ転送(プレフィックスは取り除く)
+	handle_path /api/* {
+		reverse_proxy backend:8000
+	}
+
+	# それ以外はビルド済みのReactを配信(React Routerのために見つからなければindex.htmlへ)
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}
