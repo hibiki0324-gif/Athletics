@@ -31,15 +31,15 @@ function PlayerDetailCard({ player, seasonStats, latestSeasonStat }: PlayerDetai
                 <span className="text-slate-900 font-medium">選手詳細</span>
             </div>
 
-            <div className="flex items-center gap-6 border border-gray-200 shadow-sm bg-white px-8 py-4">
-                <p className="text-6xl font-bold text-blue-900">{player.uniform_number}</p>
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 border border-gray-200 shadow-sm bg-white px-4 sm:px-8 py-4">
+                <p className="text-4xl sm:text-6xl font-bold text-blue-900">{player.uniform_number}</p>
                 <div>
-                    <p className="text-3xl font-bold text-slate-900 pb-2">{player.name}</p>
-                    <p className="mt-2 inline-block px-3 py-2 text-base font-medium text-gray-600 border border-gray-300 rounded-full">
+                    <p className="text-xl sm:text-3xl font-bold text-slate-900 pb-2">{player.name}</p>
+                    <p className="mt-2 inline-block px-3 py-2 text-sm sm:text-base font-medium text-gray-600 border border-gray-300 rounded-full">
                         {player.throwing_hand}投{player.batting_hand}打
                     </p>
                 </div>
-                <div className="w-[25%] ml-auto">
+                <div className="w-[30%] sm:w-[25%] ml-auto">
                     <img src={playerImg} alt="選手画像" className="w-full h-auto object-cover" />
                 </div>
             </div>

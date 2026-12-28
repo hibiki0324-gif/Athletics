@@ -85,7 +85,8 @@ function Header() {
             {/* ロゴ・ログイン */}
             <div
                 className={`
-                    grid grid-cols-3 items-center
+                    flex flex-col items-center gap-2
+                    sm:grid sm:grid-cols-3 sm:gap-0
                     overflow-hidden
                     transition-all duration-300
                     ${isScrolled
@@ -94,15 +95,15 @@ function Header() {
                     }
                 `}
             >
-                <div></div>
+                <div className="hidden sm:block"></div>
                 <div className="flex justify-center mt-[10px]">
                     <img
                         src={logo}
                         alt="チームlogo"
-                        className="w-[20%] h-auto"
+                        className="w-[28%] sm:w-[20%] h-auto"
                     />
                 </div>
-                <div className="flex justify-end pr-[50px] gap-6 font-medium text-lg">
+                <div className="flex justify-center sm:justify-end pr-0 sm:pr-[50px] gap-4 sm:gap-6 font-medium text-base sm:text-lg">
                     {isLoggedIn ? (
                         <>
                             {isAdmin && (
@@ -130,45 +131,45 @@ function Header() {
                     }
                 `}
             >
-                <ul className="grid grid-cols-4 items-center">
+                <ul className="grid grid-cols-2 gap-y-3 sm:grid-cols-4 sm:gap-y-0 items-center">
 
                     <li className="font-medium">
                         <Link
                             to="/"
-                            className="flex flex-col items-center text-xl"
+                            className="flex flex-col items-center text-base sm:text-xl"
                         >
                             トップページ
-                            <span className="text-sm">TOP</span>
+                            <span className="text-xs sm:text-sm">TOP</span>
                         </Link>
                     </li>
 
                     <li className="font-medium">
                         <Link
                             to="/players"
-                            className="flex flex-col items-center text-xl"
+                            className="flex flex-col items-center text-base sm:text-xl"
                         >
                             選手紹介
-                            <span className="text-sm">PLAYER</span>
+                            <span className="text-xs sm:text-sm">PLAYER</span>
                         </Link>
                     </li>
 
                     <li className="font-medium">
                         <Link
                             to="/results"
-                            className="flex flex-col items-center text-xl"
+                            className="flex flex-col items-center text-base sm:text-xl"
                         >
                             試合結果
-                            <span className="text-sm">RESULT</span>
+                            <span className="text-xs sm:text-sm">RESULT</span>
                         </Link>
                     </li>
 
                     <li className="font-medium">
                         <Link
                             to="/stats"
-                            className="flex flex-col items-center text-xl"
+                            className="flex flex-col items-center text-base sm:text-xl"
                         >
                             個人成績
-                            <span className="text-sm">STATS</span>
+                            <span className="text-xs sm:text-sm">STATS</span>
                         </Link>
                     </li>
 

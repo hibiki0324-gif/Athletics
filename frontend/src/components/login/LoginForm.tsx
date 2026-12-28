@@ -10,7 +10,7 @@ type LoginFormProps = {
 
 function LoginForm({userId,setUserId,password,setPassword,onSubmit}:LoginFormProps){
     return(
-        <div className="w-full max-w-4xl mx-auto px-30">
+        <div className="w-full max-w-4xl mx-auto px-6 sm:px-16 md:px-30">
             <form 
                 className="flex flex-col gap-6"
                 onSubmit={onSubmit}
@@ -41,15 +41,15 @@ function LoginForm({userId,setUserId,password,setPassword,onSubmit}:LoginFormPro
                         required
                     />
                 </div>
-                <div className="flex justify-center pt-[20px]">
+                <div className="flex flex-wrap justify-center gap-4 pt-[20px]">
                     <button
-                        className="w-60 mr-4 py-4 text-xl font-bold text-white bg-red-500 rounded-md transition-colors hover:bg-red-700"
-                        type="submit"    
+                        className="w-40 sm:w-60 py-4 text-xl font-bold text-white bg-red-500 rounded-md transition-colors hover:bg-red-700"
+                        type="submit"
                     >
                         送信
                     </button>
                     <Link to="/"
-                        className="text-center w-60 py-4 text-xl font-bold text-white bg-blue-500 rounded-md transition-colors hover:bg-blue-700">
+                        className="text-center w-40 sm:w-60 py-4 text-xl font-bold text-white bg-blue-500 rounded-md transition-colors hover:bg-blue-700">
                         戻る
                     </Link>
                 </div>

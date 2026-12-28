@@ -10,7 +10,7 @@ function MenuCard(){
                 </div>
             </div>
 
-            <div className="px-15 grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div className="px-0 md:px-15 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
                 <Link
                     to="/admin/players-register"
                     className="flex flex-col gap-7 bg-white border border-gray-200 rounded-2xl shadow-sm p-7 transition-all hover:shadow-md hover:border-blue-300 hover:-translate-y-0.5"

@@ -287,7 +287,7 @@ function ScheduleEdit() {
     return (
         <div>
             <Title />
-            <div className="grid grid-cols-2 gap-14 my-10 max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 my-10 max-w-7xl mx-auto px-4 lg:px-0">
                 <ScheduleList
                     matches={yearlyMatches}
                     selectedYear={selectedYear}

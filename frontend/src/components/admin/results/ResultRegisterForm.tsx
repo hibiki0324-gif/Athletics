@@ -133,7 +133,7 @@ function ResultRegisterForm({
     );
 
     return(
-        <div className="h-full bg-white rounded-2xl shadow-md px-10 pt-5 border border-gray-300">
+        <div className="h-full bg-white rounded-2xl shadow-md px-4 sm:px-10 pt-5 border border-gray-300">
             <div className="flex items-center justify-between mb-6">
                 <h1 className="font-bold text-2xl">試合結果入力フォーム</h1>
                 <button
@@ -177,7 +177,7 @@ function ResultRegisterForm({
                     <div className="flex flex-col gap-8 pb-8">
                         <div className="flex flex-col gap-3">
                             <h2 className="text-base font-bold text-slate-900">基本情報</h2>
-                            <div className="grid grid-cols-3 gap-4 text-base text-gray-700">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-base text-gray-700">
                                 <div className="flex flex-col gap-1">
                                     <span className="text-sm font-bold text-gray-600">日付</span>
                                     <span>{selectedMatch.match_date.replaceAll("-", "/")}</span>
@@ -194,7 +194,7 @@ function ResultRegisterForm({
                         </div>
                         <div className="flex flex-col gap-3 border-t border-gray-100 pt-6">
                             <h2 className="text-base font-bold text-slate-900">対戦カード・最終スコア</h2>
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div className="flex flex-col gap-2">
                                     <label className="text-sm font-bold text-gray-600" htmlFor="myTeamScore">
                                         {`${myTeam.team_name}（自チーム）得点`}
@@ -356,7 +356,7 @@ function ResultRegisterForm({
                         </div>
                         <div className="flex flex-col gap-3 border-t border-gray-100 pt-6">
                             <h2 className="text-base font-bold text-slate-900">責任投手</h2>
-                            <div className="grid grid-cols-3 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div className="flex flex-col gap-2">
                                     <label className="text-sm font-bold text-gray-600" htmlFor="winPitcher">勝利投手</label>
                                     <select

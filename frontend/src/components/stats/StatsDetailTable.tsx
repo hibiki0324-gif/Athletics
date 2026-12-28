@@ -84,7 +84,7 @@ function StatsDetailTable({seasons,matches,seasonIsLoading,stats,statsIsLoading,
         sortKey === key ? "bg-gray-100 font-bold" : "";
 
     return(
-        <div className="flex flex-col gap-6 w-full max-w-7xl mx-auto py-6 px-6">
+        <div className="flex flex-col gap-6 w-full max-w-7xl mx-auto py-6 px-4 sm:px-6">
             {/*ぱんくずリスト*/}
             <div className="flex items-center gap-3 text-base text-gray-500">
                 <Link to="/" className="hover:underline">TOP</Link>
@@ -94,9 +94,9 @@ function StatsDetailTable({seasons,matches,seasonIsLoading,stats,statsIsLoading,
                 <span className="text-slate-900 font-medium">打撃成績一覧</span>
             </div>
 
-            <div className="flex items-start justify-between">
+            <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <h1 className="text-3xl font-bold text-slate-900">打撃成績一覧</h1>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">打撃成績一覧</h1>
                 </div>
                 <select
                     aria-label="シーズン"

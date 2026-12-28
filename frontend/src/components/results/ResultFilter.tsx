@@ -12,8 +12,8 @@ function ResultFilter({statusFilter,setStatusFilter,sortOrder,setSortOrder}:Resu
     const inactiveClass = "text-gray-700 border border-gray-300 hover:bg-gray-50";
 
     return(
-        <div className="flex max-w-5xl mx-auto justify-between items-center w-full">
-            <div className="flex items-center gap-2">
+        <div className="flex flex-col sm:flex-row gap-4 max-w-5xl mx-auto sm:justify-between sm:items-center w-full px-4 sm:px-0">
+            <div className="flex flex-wrap items-center gap-2">
                 <button
                     className={`${baseClass} ${statusFilter === "all" ? activeClass : inactiveClass}`}
                     type="button"

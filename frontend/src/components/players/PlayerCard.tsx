@@ -13,7 +13,7 @@ function PlayerCard({ players }: PlayerCardProps) {
 
     return (
         <div className="w-full py-10">
-            <div className="w-[90%] mx-auto grid grid-cols-3 gap-x-8 gap-y-8">
+            <div className="w-[90%] mx-auto grid grid-cols-2 sm:grid-cols-3 gap-x-4 sm:gap-x-8 gap-y-8">
                 {activePlayers?.map((player) => (
                     <div
                         key={player.id}

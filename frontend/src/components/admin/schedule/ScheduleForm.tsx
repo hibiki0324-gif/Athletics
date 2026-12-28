@@ -46,7 +46,7 @@ function ScheduleForm({
     const activeTeams = teams?.filter((team)=>team.is_active);
 
     return(
-        <div className="h-full bg-white rounded-2xl shadow-md px-10 pt-5 border border-gray-300">
+        <div className="h-full bg-white rounded-2xl shadow-md px-4 sm:px-10 pt-5 border border-gray-300">
                 <div className="flex items-center justify-between mb-6">
                     <h1 className="font-bold text-2xl">試合日程フォーム</h1>
                     <button

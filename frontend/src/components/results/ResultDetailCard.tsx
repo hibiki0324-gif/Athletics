@@ -81,25 +81,25 @@ function ResultDetailCard({result,isLoading}:ResultDetailCardProps){
                 <span className="text-slate-900 font-medium">試合結果詳細</span>
             </div>
             {/*試合結果カード*/}
-            <div className="bg-white border border-gray-300 shadow-sm py-2 px-6">
+            <div className="bg-white border border-gray-300 shadow-sm py-2 px-4 sm:px-6">
                 <span className="inline-block px-3 py-1 text-base font-medium text-slate-900 border border-gray-300 rounded-full">
                     {result?.season.name}
                 </span>
-                <p className="mt-2 text-2xl font-bold text-slate-900">
+                <p className="mt-2 text-lg sm:text-2xl font-bold text-slate-900">
                     {result?.match_date}
-                    <span className="ml-3 text-base font-medium text-gray-600">(日)</span>
-                    <span className="ml-3 text-base font-medium text-gray-600">{result?.start_time}試合開始</span>
+                    <span className="ml-3 text-sm sm:text-base font-medium text-gray-600">(日)</span>
+                    <span className="ml-3 text-sm sm:text-base font-medium text-gray-600">{result?.start_time}試合開始</span>
                 </p>
                 <p className="mt-1 text-base text-gray-500">{result?.venue}</p>
-                <div className="flex items-center justify-center gap-10 mt-6 pt-6 pb-10">
+                <div className="flex items-center justify-center gap-4 sm:gap-10 mt-6 pt-6 pb-10">
                     <div className="text-center">
-                        <p className="text-xl font-bold text-slate-900">{awayTeam?.team_name}</p>
-                        <p className="mt-2 text-5xl font-bold text-blue-900">{awayTeam?.final_score}</p>
+                        <p className="text-base sm:text-xl font-bold text-slate-900">{awayTeam?.team_name}</p>
+                        <p className="mt-2 text-3xl sm:text-5xl font-bold text-blue-900">{awayTeam?.final_score}</p>
                     </div>
-                    <p className="text-3xl font-bold text-gray-300">-</p>
+                    <p className="text-xl sm:text-3xl font-bold text-gray-300">-</p>
                     <div className="text-center">
-                        <p className="text-xl font-bold text-slate-900">{homeTeam?.team_name}</p>
-                        <p className="mt-2 text-5xl font-bold text-slate-900">{homeTeam?.final_score}</p>
+                        <p className="text-base sm:text-xl font-bold text-slate-900">{homeTeam?.team_name}</p>
+                        <p className="mt-2 text-3xl sm:text-5xl font-bold text-slate-900">{homeTeam?.final_score}</p>
                     </div>
                 </div>
             </div>
