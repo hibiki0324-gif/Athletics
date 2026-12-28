@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
 import logo from '../../assets/logo.png';
 import useAuth from '../../context/useAuth';
 import { API_BASE_URL } from '../../utils/api';
@@ -8,7 +8,7 @@ type NavItem = {
     to: string;
     label: string;
     sub: string;
-    Icon: (props: { className?: string }) => JSX.Element;
+    Icon: (props: { className?: string }) => ReactElement;
 };
 
 function HomeIcon({ className }: { className?: string }) {
