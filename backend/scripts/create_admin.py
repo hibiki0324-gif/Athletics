@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import main  # noqa: F401  全Modelを読み込み、User→Player などのリレーションを解決するため
 from app.database import SessionLocal
 from models.user import User
 from services.auth import hash_password
