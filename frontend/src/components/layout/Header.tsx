@@ -283,7 +283,7 @@ function Header() {
                 <img
                     src={logo}
                     alt="チームlogo"
-                    className="mx-auto h-9 w-auto"
+                    className="h-9 w-auto"
                 />
                 <button
                     type="button"
