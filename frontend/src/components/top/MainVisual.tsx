@@ -91,7 +91,14 @@ function MainVisual() {
         <div className='relative w-full h-[420px] sm:h-[500px] overflow-hidden flex items-center justify-center'>
             <img src={main} alt="試合風景・チーム写真" className="absolute inset-0 w-full h-full object-cover" />
             <div className="relative z-10 bg-black/75 rounded-lg w-[90%] sm:w-[65%]">
-                <h1 className="px-4 pt-3 sm:px-6 sm:pt-4 text-white text-base sm:text-lg font-bold">直近の試合結果</h1>
+                <div className="flex flex-wrap items-baseline gap-x-2 px-4 pt-3 pb-3 sm:px-6 sm:pt-4 sm:pb-4">
+                    <h1 className="text-white text-base sm:text-lg font-bold">直近の試合結果</h1>
+                    {!loading && !error && lastMatch && (
+                        <p className="text-xs sm:text-base text-gray-300">
+                            {`${lastMatch.match_date.replaceAll("-", "/")} VS ${opponentTeam}`}
+                        </p>
+                    )}
+                </div>
                 {loading ? (
                     <div className="px-4 py-6 sm:px-6 sm:py-8 text-center text-sm sm:text-base text-gray-300">
                         試合結果を読み込んでいます...
@@ -105,10 +112,6 @@ function MainVisual() {
                         試合結果はまだ登録されていません
                     </div>
                 ) : (
-                <>
-                <p className="px-4 pb-3 sm:px-6 sm:pb-4 text-xs sm:text-base text-gray-300">
-                    {`${lastMatch.match_date.replaceAll("-", "/")} VS ${opponentTeam}`}
-                </p>
                 <table className="w-full border-collapse">
                     <thead>
                         <tr className="text-white border-t">
@@ -146,7 +149,6 @@ function MainVisual() {
                         </tr>
                     </tbody>
                 </table>
-                </>
                 )}
             </div>
         </div>
