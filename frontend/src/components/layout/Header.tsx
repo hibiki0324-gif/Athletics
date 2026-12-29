@@ -280,11 +280,14 @@ function Header() {
 
             {/* コンパクトヘッダー（sm未満） */}
             <div className="relative flex items-center h-14 px-4 sm:hidden">
-                <img
-                    src={logo}
-                    alt="チームlogo"
-                    className="h-9 w-auto"
-                />
+                <div className="flex items-center gap-2">
+                    <img
+                        src={logo}
+                        alt="チームlogo"
+                        className="h-12 w-auto shrink-0"
+                    />
+                    <span className="text-base font-bold text-slate-900">Athletics</span>
+                </div>
                 <button
                     type="button"
                     onClick={() => setIsMenuOpen((open) => !open)}
