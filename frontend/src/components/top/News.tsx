@@ -12,28 +12,30 @@ function News(){
                     一覧を見る<span className="ml-1">&gt;</span>
                 </Link>
             </div>
-            <table className="w-full border-collapse">
-                <thead className="sr-only">
-                    <tr>
-                        <th>更新日</th>
-                        <th>カテゴリー</th>
-                        <th>内容</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr className="border-b border-gray-100 last:border-0">
-                        <td className="py-3 pr-2 sm:pr-4 text-sm sm:text-base text-gray-500 whitespace-nowrap align-top">2026.08.24</td>
-                        <td className="py-3 pr-2 sm:pr-4 align-top">
-                            <span className="inline-block px-2 py-2 text-xs font-bold text-white bg-blue-900 rounded whitespace-nowrap">
-                                試合結果情報
-                            </span>
-                        </td>
-                        <td className="py-3 text-xs sm:text-sm text-slate-900">
-                            試合結果を更新しました【2026.08.23 VS ドルフィンズ】
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            <div className="overflow-x-auto">
+                <table className="w-full border-collapse">
+                    <thead className="sr-only">
+                        <tr>
+                            <th>更新日</th>
+                            <th>カテゴリー</th>
+                            <th>内容</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr className="border-b border-gray-100 last:border-0">
+                            <td className="py-3 pr-2 sm:pr-4 text-sm sm:text-base text-gray-500 whitespace-nowrap align-top">2026.08.24</td>
+                            <td className="hidden sm:table-cell py-3 pr-2 sm:pr-4 align-top">
+                                <span className="inline-block px-2 py-2 text-xs font-bold text-white bg-blue-900 rounded whitespace-nowrap">
+                                    試合結果情報
+                                </span>
+                            </td>
+                            <td className="py-3 text-xs sm:text-sm text-slate-900 whitespace-nowrap">
+                                試合結果を更新しました【2026.08.23 VS ドルフィンズ】
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     )
 }
