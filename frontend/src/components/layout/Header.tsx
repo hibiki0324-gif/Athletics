@@ -61,6 +61,35 @@ function ChevronIcon({ className }: { className?: string }) {
     );
 }
 
+function LoginIcon({ className }: { className?: string }) {
+    return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+            <path d="m10 17 5-5-5-5" />
+            <path d="M15 12H3" />
+        </svg>
+    );
+}
+
+function LogoutIcon({ className }: { className?: string }) {
+    return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <path d="m16 17 5-5-5-5" />
+            <path d="M21 12H9" />
+        </svg>
+    );
+}
+
+function AdminIcon({ className }: { className?: string }) {
+    return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+    );
+}
+
 const NAV_ITEMS: NavItem[] = [
     { to: '/', label: 'トップページ', sub: 'TOP', Icon: HomeIcon },
     { to: '/players', label: '選手紹介', sub: 'PLAYER', Icon: PlayerIcon },
@@ -153,7 +182,7 @@ function Header() {
     return (
         <>
         <div aria-hidden="true" style={{ height: spacerHeight }} />
-        <header ref={headerRef} className="fixed top-0 inset-x-0 z-50 bg-white">
+            <header ref={headerRef} className="fixed top-0 inset-x-0 z-50 bg-white">
 
             {/* ロゴ・ログイン（sm以上） */}
             <div
@@ -304,7 +333,7 @@ function Header() {
                 {NAV_ITEMS.map((item) => {
                     const active = location.pathname === item.to;
                     return (
-                        <li key={item.to}>
+                        <li key={item.to} className="border-b border-gray-100">
                             <Link
                                 to={item.to}
                                 onClick={closeMenu}
@@ -319,30 +348,47 @@ function Header() {
                         </li>
                     );
                 })}
-            </ul>
 
-            <div className="border-t border-gray-100 px-5 py-4">
                 {isLoggedIn ? (
-                    <div className="flex flex-col gap-3">
+                    <>
                         {isAdmin && (
-                            <Link to="/admin" onClick={closeMenu} className="font-medium text-slate-700">
-                                管理ページ
-                            </Link>
+                            <li className="border-b border-gray-100">
+                                <Link
+                                    to="/admin"
+                                    onClick={closeMenu}
+                                    className="flex items-center gap-3 px-5 py-4 font-bold text-slate-700"
+                                >
+                                    <AdminIcon className="h-5 w-5 shrink-0" />
+                                    <span className="flex-1">管理ページ</span>
+                                    <ChevronIcon className="h-4 w-4 shrink-0 text-gray-400" />
+                                </Link>
+                            </li>
                         )}
-                        <button onClick={handleLogout} className="text-left font-medium text-slate-700">
-                            ログアウト
-                        </button>
-                    </div>
+                        <li className="border-b border-gray-100">
+                            <button
+                                onClick={handleLogout}
+                                className="flex w-full items-center gap-3 px-5 py-4 text-left font-bold text-slate-700"
+                            >
+                                <LogoutIcon className="h-5 w-5 shrink-0" />
+                                <span className="flex-1">ログアウト</span>
+                                <ChevronIcon className="h-4 w-4 shrink-0 text-gray-400" />
+                            </button>
+                        </li>
+                    </>
                 ) : (
-                    <Link
-                        to="/login"
-                        onClick={closeMenu}
-                        className="block rounded-lg bg-blue-900 py-3 text-center font-bold text-white"
-                    >
-                        ログイン
-                    </Link>
+                    <li className="border-b border-gray-100">
+                        <Link
+                            to="/login"
+                            onClick={closeMenu}
+                            className="flex items-center gap-3 px-5 py-4 font-bold text-slate-700"
+                        >
+                            <LoginIcon className="h-5 w-5 shrink-0" />
+                            <span className="flex-1">ログイン</span>
+                            <ChevronIcon className="h-4 w-4 shrink-0 text-gray-400" />
+                        </Link>
+                    </li>
                 )}
-            </div>
+            </ul>
         </div>
         </>
     );
