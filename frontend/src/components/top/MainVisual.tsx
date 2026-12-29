@@ -88,65 +88,67 @@ function MainVisual() {
     const innings = [1,2,3,4,5,6,7];
 
     return (
-        <div className='relative w-full h-[500px] overflow-hidden flex items-center justify-center'>
+        <div className='relative w-full h-[420px] sm:h-[500px] overflow-hidden flex items-center justify-center'>
             <img src={main} alt="試合風景・チーム写真" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="relative z-10 bg-black/75 rounded-lg w-[65%]">
-                <h1 className="px-6 pt-4 text-white text-lg font-bold">直近の試合結果</h1>
+            <div className="relative z-10 bg-black/75 rounded-lg w-[90%] sm:w-[65%]">
+                <div className="flex flex-wrap items-baseline gap-x-2 px-4 pt-3 pb-3 sm:px-6 sm:pt-4 sm:pb-4">
+                    <h1 className="text-white text-base sm:text-lg font-bold">直近の試合結果</h1>
+                    {!loading && !error && lastMatch && (
+                        <p className="text-xs sm:text-base text-gray-300">
+                            {`${lastMatch.match_date.replaceAll("-", "/")} VS ${opponentTeam}`}
+                        </p>
+                    )}
+                </div>
                 {loading ? (
-                    <div className="px-6 py-8 text-center text-gray-300">
+                    <div className="px-4 py-6 sm:px-6 sm:py-8 text-center text-sm sm:text-base text-gray-300">
                         試合結果を読み込んでいます...
                     </div>
                 ) : error ? (
-                    <div className="px-6 py-8 text-center text-red-400">
+                    <div className="px-4 py-6 sm:px-6 sm:py-8 text-center text-sm sm:text-base text-red-400">
                         試合結果を取得できませんでした。
                     </div>
                 ) : !lastMatch ? (
-                    <div className="px-6 py-8 text-center text-gray-300">
+                    <div className="px-4 py-6 sm:px-6 sm:py-8 text-center text-sm sm:text-base text-gray-300">
                         試合結果はまだ登録されていません
                     </div>
                 ) : (
-                <>
-                <p className="px-6 pb-4 text-base text-gray-300">
-                    {`${lastMatch.match_date.replaceAll("-", "/")} VS ${opponentTeam}`}
-                </p>
                 <table className="w-full border-collapse">
                     <thead>
                         <tr className="text-white border-t">
-                            <th className="border-r px-6 py-4 text-left font-normal">TEAM</th>
+                            <th className="border-r px-2 py-2 sm:px-6 sm:py-4 text-left text-xs sm:text-base font-normal">TEAM</th>
                             {innings.map((num)=>(
-                                <th key={num} className="px-4 py-4 font-normal">{num}</th>
+                                <th key={num} className="px-1 py-2 sm:px-4 sm:py-4 text-xs sm:text-base font-normal">{num}</th>
                             ))}
-                            <th className="px-4 py-4 font-normal">R</th>
+                            <th className="px-1 py-2 sm:px-4 sm:py-4 text-xs sm:text-base font-normal">R</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr className="border-t text-white">
-                            <th className="border-r px-6 py-6 text-left font-bold text-white">{awayTeam?.team_name}</th>
+                            <th className="border-r px-2 py-3 sm:px-6 sm:py-6 text-left text-xs sm:text-base font-bold text-white whitespace-nowrap">{awayTeam?.team_name}</th>
                             {innings.map((num)=>{
                                 const inning = awayTeam?.innings.find((i)=>i.inning_number === num);
                                 return (
-                                    <td key={num} className="px-4 py-6 text-center">
+                                    <td key={num} className="px-1 py-3 sm:px-4 sm:py-6 text-center text-xs sm:text-base">
                                         {inning?.runs ?? ""}
                                     </td>
                                 );
                             })}
-                            <td className="text-center text-2xl font-bold">{awayFinalScore}</td>
+                            <td className="text-center text-base sm:text-2xl font-bold">{awayFinalScore}</td>
                         </tr>
                         <tr className="border-t text-white">
-                            <th className="border-r px-6 py-6 text-left font-bold text-white">{homeTeam?.team_name}</th>
+                            <th className="border-r px-2 py-3 sm:px-6 sm:py-6 text-left text-xs sm:text-base font-bold text-white whitespace-nowrap">{homeTeam?.team_name}</th>
                             {innings.map((num)=>{
                                 const inning = homeTeam?.innings.find((i)=>i.inning_number === num);
                                 return (
-                                    <td key={num} className="px-4 py-6 text-center">
+                                    <td key={num} className="px-1 py-3 sm:px-4 sm:py-6 text-center text-xs sm:text-base">
                                         {inning?.runs ?? ""}
                                     </td>
                                 );
                             })}
-                            <td className="text-center text-2xl font-bold">{homeFinalScore}</td>
+                            <td className="text-center text-base sm:text-2xl font-bold">{homeFinalScore}</td>
                         </tr>
                     </tbody>
                 </table>
-                </>
                 )}
             </div>
         </div>
