@@ -11,7 +11,7 @@ function ResultFilter({statusFilter,setStatusFilter,sortOrder,setSortOrder}:Resu
     const activeClass = "text-white bg-slate-900";
     const inactiveClass = "text-gray-700 border border-gray-300 hover:bg-gray-50";
 
-    const mobileBaseClass = "px-2.5 py-1 text-[11px] font-bold rounded-full transition-colors whitespace-nowrap";
+    const mobileBaseClass = "px-2.5 py-1 text-[13px] font-bold rounded-full transition-colors whitespace-nowrap";
 
     return(
         <div className="max-w-5xl mx-auto w-full">
@@ -49,7 +49,7 @@ function ResultFilter({statusFilter,setStatusFilter,sortOrder,setSortOrder}:Resu
                 </div>
                 <div className="relative shrink-0">
                     <select
-                        className="appearance-none pl-2 pr-4 py-1 text-[11px] text-gray-700 border border-gray-300 rounded-full bg-white"
+                        className="appearance-none pl-2 pr-4 py-1 text-[13px] text-gray-700 border border-gray-300 rounded-full bg-white"
                         value={sortOrder}
                         onChange={(e)=>setSortOrder(e.target.value as "new"|"old")}
                     >
