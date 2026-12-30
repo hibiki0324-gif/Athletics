@@ -35,42 +35,73 @@ function ResultCard({result,isLoading}:ResultCardProps){
 
                 const resultLabel = getMatchResult(match);
 
+                const badgeColor =
+                    resultLabel === "WIN" ? "bg-blue-500" :
+                    resultLabel === "LOSE" ? "bg-red-500" :
+                    "bg-gray-400";
+
                 return(
-                    <div key={match.id} className="grid grid-cols-[minmax(0,10rem)_minmax(0,2fr)_10rem] items-center w-full max-w-5xl mx-auto py-9 pl-6 border border-gray-200 rounded-xl shadow-sm bg-white transition-shadow hover:shadow-md">
-                        <div className="text-base text-gray-500 font-medium border-r border-gray-200 pr-6">
-                            <p>{match.match_date}</p>
-                            <p className="truncate">{match.venue}</p>
-                        </div>
-                        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-6 border-r border-gray-200 px-6">
-                            <div className="flex items-center justify-end gap-4">
-                                <p className="text-base text-gray-700 font-medium">
+                    <div key={match.id} className="w-full max-w-5xl mx-auto mb-2 sm:mb-0">
+                        {/* スマホ幅（sm未満） */}
+                        <div className="sm:hidden flex flex-col gap-3 p-4 border border-gray-200 rounded-xl shadow-sm bg-white">
+                            <div className="flex items-start justify-between gap-2">
+                                <div className="text-xs text-gray-500 font-medium">
+                                    <p>{match.match_date}</p>
+                                    <p className="truncate max-w-[180px]">{match.venue}</p>
+                                </div>
+                                <span className={`shrink-0 px-3 py-1 text-xs font-bold text-white rounded ${badgeColor}`}>
+                                    {resultLabel}
+                                </span>
+                            </div>
+                            <div className="flex items-center justify-center gap-2">
+                                <p className="flex-1 min-w-0 text-right text-xs text-gray-700 font-medium truncate">
                                     {myTeam?.team_name}
                                 </p>
-                                <p className="text-4xl font-bold text-slate-900">
-                                    {myTeam?.final_score}
-                                </p>
-                            </div>
-                            <p className="text-2xl font-bold text-gray-300">-</p>
-                            <div className="flex items-center justify-start gap-4">
-                                <p className="text-4xl font-bold text-slate-900">
-                                    {opponentTeam?.final_score}
-                                </p>
-                                <p className="text-base text-gray-700 font-medium">
+                                <p className="shrink-0 text-2xl font-bold text-slate-900">{myTeam?.final_score}</p>
+                                <p className="shrink-0 text-base font-bold text-gray-300">-</p>
+                                <p className="shrink-0 text-2xl font-bold text-slate-900">{opponentTeam?.final_score}</p>
+                                <p className="flex-1 min-w-0 text-left text-xs text-gray-700 font-medium truncate">
                                     {opponentTeam?.team_name}
                                 </p>
                             </div>
-                        </div>
-                        <div className="flex flex-col items-center gap-4">
-                            <span className={`w-20 text-center py-3 text-sm font-bold text-white rounded ${
-                                resultLabel === "WIN" ? "bg-blue-500" :
-                                resultLabel === "LOSE" ? "bg-red-500" :
-                                "bg-gray-400"
-                            }`}>
-                                {resultLabel}
-                            </span>
-                            <Link to={`/results/${match.id}`} className="px-4 py-2 text-sm border border-gray-300 rounded-full transition-colors hover:bg-gray-50">
-                                試合詳細
+                            <Link to={`/results/${match.id}`} className="mx-auto px-6 py-2 text-xs border border-gray-300 rounded-full transition-colors hover:bg-gray-50">
+                                試合詳細 ›
                             </Link>
+                        </div>
+
+                        {/* sm以上（既存のレイアウト） */}
+                        <div className="hidden sm:grid sm:grid-cols-[minmax(0,10rem)_minmax(0,2fr)_10rem] items-center py-9 pl-6 border border-gray-200 rounded-xl shadow-sm bg-white transition-shadow hover:shadow-md">
+                            <div className="text-base text-gray-500 font-medium border-r border-gray-200 pr-6">
+                                <p>{match.match_date}</p>
+                                <p className="truncate">{match.venue}</p>
+                            </div>
+                            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-6 border-r border-gray-200 px-6">
+                                <div className="flex items-center justify-end gap-4">
+                                    <p className="text-base text-gray-700 font-medium">
+                                        {myTeam?.team_name}
+                                    </p>
+                                    <p className="text-4xl font-bold text-slate-900">
+                                        {myTeam?.final_score}
+                                    </p>
+                                </div>
+                                <p className="text-2xl font-bold text-gray-300">-</p>
+                                <div className="flex items-center justify-start gap-4">
+                                    <p className="text-4xl font-bold text-slate-900">
+                                        {opponentTeam?.final_score}
+                                    </p>
+                                    <p className="text-base text-gray-700 font-medium">
+                                        {opponentTeam?.team_name}
+                                    </p>
+                                </div>
+                            </div>
+                            <div className="flex flex-col items-center gap-4">
+                                <span className={`w-20 text-center py-3 text-sm font-bold text-white rounded ${badgeColor}`}>
+                                    {resultLabel}
+                                </span>
+                                <Link to={`/results/${match.id}`} className="px-4 py-2 text-sm border border-gray-300 rounded-full transition-colors hover:bg-gray-50">
+                                    試合詳細
+                                </Link>
+                            </div>
                         </div>
                     </div>
                 );

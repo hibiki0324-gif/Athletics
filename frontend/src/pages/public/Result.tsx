@@ -94,25 +94,27 @@ function Result(){
     return(
         <div className="flex flex-col gap-8">
             <Title />
-            <Summary 
-                seasons={seasons}
-                result={result}
-            />
-            <ResultFilter
-                statusFilter={statusFilter}
-                setStatusFilter={setStatusFilter}
-                sortOrder={sortOrder}
-                setSortOrder={setSortOrder}
-            />
-            <ResultCard 
-                result={pagedResult} 
-                isLoading={isLoading}
-            />
-            <ResultPage 
-                currentPage={currentPage}
-                setCurrentPage={setCurrentPage}
-                totalPages={totalPages}
-            />
+            <div className="flex flex-col gap-8 px-4 sm:px-0">
+                <Summary
+                    seasons={seasons}
+                    result={result}
+                />
+                <ResultFilter
+                    statusFilter={statusFilter}
+                    setStatusFilter={setStatusFilter}
+                    sortOrder={sortOrder}
+                    setSortOrder={setSortOrder}
+                />
+                <ResultCard
+                    result={pagedResult}
+                    isLoading={isLoading}
+                />
+                <ResultPage
+                    currentPage={currentPage}
+                    setCurrentPage={setCurrentPage}
+                    totalPages={totalPages}
+                />
+            </div>
         </div>
     )
 };
