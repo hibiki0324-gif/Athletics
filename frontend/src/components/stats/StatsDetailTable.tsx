@@ -84,9 +84,9 @@ function StatsDetailTable({seasons,matches,seasonIsLoading,stats,statsIsLoading,
         sortKey === key ? "bg-gray-100 font-bold" : "";
 
     return(
-        <div className="flex flex-col gap-6 w-full max-w-7xl mx-auto py-6 px-6">
+        <div className="flex flex-col gap-4 sm:gap-6 w-full max-w-7xl mx-auto py-6 px-4 sm:px-6">
             {/*ぱんくずリスト*/}
-            <div className="flex items-center gap-3 text-base text-gray-500">
+            <div className="flex items-center gap-2 sm:gap-3 text-sm sm:text-base text-gray-500">
                 <Link to="/" className="hover:underline">TOP</Link>
                 <span>&gt;</span>
                 <Link to="/stats" className="hover:underline">個人成績</Link>
@@ -94,13 +94,14 @@ function StatsDetailTable({seasons,matches,seasonIsLoading,stats,statsIsLoading,
                 <span className="text-slate-900 font-medium">打撃成績一覧</span>
             </div>
 
-            <div className="flex items-start justify-between">
-                <div>
-                    <h1 className="text-3xl font-bold text-slate-900">打撃成績一覧</h1>
-                </div>
+            <div>
+                <h1 className="text-xl sm:text-3xl font-bold text-slate-900">打撃成績一覧</h1>
+            </div>
+
+            <div className="flex items-center gap-3 sm:gap-6">
                 <select
                     aria-label="シーズン"
-                    className="px-4 py-2 text-base text-slate-900 bg-white border border-gray-300 rounded-lg"
+                    className="px-4 py-2 text-sm sm:text-base text-slate-900 bg-white border border-gray-300 rounded-full"
                     value={selectedSeasonId ?? ""}
                     onChange={(e)=>onChangeSeasonId(Number(e.target.value))}
                 >
@@ -110,87 +111,87 @@ function StatsDetailTable({seasons,matches,seasonIsLoading,stats,statsIsLoading,
                         </option>
                     ))}
                 </select>
-            </div>
-            <div className="flex items-center gap-3 text-base text-gray-500">
-                <label htmlFor="sort">並び替え</label>
-                <select
-                    id="sort"
-                    className="px-3 py-2 text-base text-slate-900 bg-white border border-gray-300 rounded-lg"
-                    value={sortKey}
-                    onChange={(e)=>setSortKey(e.target.value as keyof SeasonBattingStat)}
-                >
-                    {sortOptions.map((sortOption)=>(
-                        <option key={sortOption.value} value={sortOption.value}>
-                            {sortOption.label}
-                        </option>
-                    ))}
-                </select>
+                <div className="flex items-center gap-2 text-sm sm:text-base text-gray-500">
+                    <label htmlFor="sort">並び替え</label>
+                    <select
+                        id="sort"
+                        className="px-4 py-2 text-sm sm:text-base text-slate-900 bg-white border border-gray-300 rounded-full"
+                        value={sortKey}
+                        onChange={(e)=>setSortKey(e.target.value as keyof SeasonBattingStat)}
+                    >
+                        {sortOptions.map((sortOption)=>(
+                            <option key={sortOption.value} value={sortOption.value}>
+                                {sortOption.label}
+                            </option>
+                        ))}
+                    </select>
+                </div>
             </div>
 
             <div className="overflow-x-auto border border-gray-200 shadow-sm bg-white">
-                <table className="w-full min-w-[1400px] border-collapse text-center text-sm text-slate-900 tabular-nums">
-                    <thead className="bg-gray-50 border-b border-gray-200 text-base font-medium text-gray-500">
+                <table className="w-full min-w-[1000px] sm:min-w-[1400px] border-collapse text-center text-xs sm:text-sm text-slate-900 tabular-nums">
+                    <thead className="bg-gray-50 border-b border-gray-200 text-sm sm:text-base font-medium text-gray-500">
                         <tr>
-                            <th className="px-3 py-3 whitespace-nowrap">順位</th>
-                            <th className="px-3 py-3 text-left whitespace-nowrap">選手名</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("games")}`}>試合</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("batting_average")}`}>打率</th>
-                            <th className="px-3 py-3 whitespace-nowrap">打席</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("at_bats")}`}>打数</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("hits")}`}>安打</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("doubles")}`}>二塁打</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("triples")}`}>三塁打</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("home_runs")}`}>本塁打</th>
-                            <th className="px-3 py-3 whitespace-nowrap">塁打</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("runs_batted_in")}`}>打点</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("strikeouts")}`}>三振</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("walks")}`}>四球</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("hit_by_pitch")}`}>死球</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("sacrifice_bunts")}`}>犠打</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("sacrifice_flies")}`}>犠飛</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("stolen_bases")}`}>盗塁</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("on_base_percentage")}`}>出塁率</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("slugging_percentage")}`}>長打率</th>
-                            <th className={`px-3 py-3 whitespace-nowrap ${highlightClass("ops")}`}>OPS</th>
+                            <th className="px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap">順位</th>
+                            <th className="px-2 py-2 sm:px-3 sm:py-3 text-left whitespace-nowrap">選手名</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("games")}`}>試合</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("batting_average")}`}>打率</th>
+                            <th className="px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap">打席</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("at_bats")}`}>打数</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("hits")}`}>安打</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("doubles")}`}>二塁打</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("triples")}`}>三塁打</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("home_runs")}`}>本塁打</th>
+                            <th className="px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap">塁打</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("runs_batted_in")}`}>打点</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("strikeouts")}`}>三振</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("walks")}`}>四球</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("hit_by_pitch")}`}>死球</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("sacrifice_bunts")}`}>犠打</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("sacrifice_flies")}`}>犠飛</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("stolen_bases")}`}>盗塁</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("on_base_percentage")}`}>出塁率</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("slugging_percentage")}`}>長打率</th>
+                            <th className={`px-2 py-2 sm:px-3 sm:py-3 whitespace-nowrap ${highlightClass("ops")}`}>OPS</th>
                         </tr>
                     </thead>
                     <tbody>
                         {statsIsLoading ? (
                             <tr>
-                                <td colSpan={21} className="px-3 py-6 text-center text-gray-400">読み込み中...</td>
+                                <td colSpan={21} className="px-2 py-6 sm:px-3 text-center text-gray-400">読み込み中...</td>
                             </tr>
                         ) : (
                             sortedStats?.map((stat,index)=>(
                                 <tr key={stat.player_id}
-                                    className="border-b border-gray-100 text-slate-900 text-base hover:bg-gray-50">
-                                    <td className="px-3 py-3 font-medium">{index + 1}</td>
-                                    <td className="px-3 py-3 text-left">
+                                    className="border-b border-gray-100 text-slate-900 hover:bg-gray-50">
+                                    <td className="px-2 py-2 sm:px-3 sm:py-3 font-medium">{index + 1}</td>
+                                    <td className="px-2 py-2 sm:px-3 sm:py-3 text-left whitespace-nowrap">
                                         <Link to={`/players/${stat.player_id}`} className="hover:underline">{stat.player_name}</Link>
                                     </td>
-                                    <td className={`px-3 py-3 ${highlightClass("games")}`}>{stat.games}</td>
-                                    <td className={`px-3 py-3 ${highlightClass("batting_average")}`}>{stat.batting_average.toFixed(3).replace(/^0/, "")}</td>
-                                    <td className="px-3 py-3">
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("games")}`}>{stat.games}</td>
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("batting_average")}`}>{stat.batting_average.toFixed(3).replace(/^0/, "")}</td>
+                                    <td className="px-2 py-2 sm:px-3 sm:py-3">
                                         {plateAppearances(stat)}
                                     </td>
-                                    <td className={`px-3 py-3 ${highlightClass("at_bats")}`}>{stat.at_bats}</td>
-                                    <td className={`px-3 py-3 ${highlightClass("hits")}`}>{stat.hits}</td>
-                                    <td className={`px-3 py-3 ${highlightClass("doubles")}`}>{stat.doubles}</td>
-                                    <td className={`px-3 py-3 ${highlightClass("triples")}`}>{stat.triples}</td>
-                                    <td className={`px-3 py-3 ${highlightClass("home_runs")}`}>{stat.home_runs}</td>
-                                    <td className="px-3 py-3">
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("at_bats")}`}>{stat.at_bats}</td>
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("hits")}`}>{stat.hits}</td>
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("doubles")}`}>{stat.doubles}</td>
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("triples")}`}>{stat.triples}</td>
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("home_runs")}`}>{stat.home_runs}</td>
+                                    <td className="px-2 py-2 sm:px-3 sm:py-3">
                                         {stat.hits + stat.doubles + (stat.triples * 2) + (stat.home_runs * 3)}
                                     </td>
-                                    <td className={`px-3 py-3 ${highlightClass("runs_batted_in")}`}>{stat.runs_batted_in}</td>
-                                    <td className={`px-3 py-3 ${highlightClass("strikeouts")}`}>{stat.strikeouts}</td>
-                                    <td className={`px-3 py-3 ${highlightClass("walks")}`}>{stat.walks}</td>
-                                    <td className={`px-3 py-3 ${highlightClass("hit_by_pitch")}`}>{stat.hit_by_pitch}</td>
-                                    <td className={`px-3 py-3 ${highlightClass("sacrifice_bunts")}`}>{stat.sacrifice_bunts}</td>
-                                    <td className={`px-3 py-3 ${highlightClass("sacrifice_flies")}`}>{stat.sacrifice_flies}</td>
-                                    <td className={`px-3 py-3 ${highlightClass("stolen_bases")}`}>{stat.stolen_bases}</td>
-                                    <td className={`px-3 py-3 ${highlightClass("on_base_percentage")}`}>{stat.on_base_percentage.toFixed(3).replace(/^0/, "")}</td>
-                                    <td className={`px-3 py-3 ${highlightClass("slugging_percentage")}`}>{stat.slugging_percentage.toFixed(3).replace(/^0/, "")}</td>
-                                    <td className={`px-3 py-3 ${highlightClass("ops")}`}>{stat.ops.toFixed(3).replace(/^0/, "")}</td>
-                                </tr>            
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("runs_batted_in")}`}>{stat.runs_batted_in}</td>
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("strikeouts")}`}>{stat.strikeouts}</td>
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("walks")}`}>{stat.walks}</td>
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("hit_by_pitch")}`}>{stat.hit_by_pitch}</td>
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("sacrifice_bunts")}`}>{stat.sacrifice_bunts}</td>
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("sacrifice_flies")}`}>{stat.sacrifice_flies}</td>
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("stolen_bases")}`}>{stat.stolen_bases}</td>
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("on_base_percentage")}`}>{stat.on_base_percentage.toFixed(3).replace(/^0/, "")}</td>
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("slugging_percentage")}`}>{stat.slugging_percentage.toFixed(3).replace(/^0/, "")}</td>
+                                    <td className={`px-2 py-2 sm:px-3 sm:py-3 ${highlightClass("ops")}`}>{stat.ops.toFixed(3).replace(/^0/, "")}</td>
+                                </tr>
                             ))
                         )}
                     </tbody>
