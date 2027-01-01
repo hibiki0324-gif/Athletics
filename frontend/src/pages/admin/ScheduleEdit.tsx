@@ -82,10 +82,22 @@ function ScheduleEdit() {
     //リダイレクトフック
     const navigate = useNavigate();
 
+    //スマホ幅タブ切り替え（試合選択時は自動でフォームタブへ）
+    const [activeTab, setActiveTab] = useState<"list" | "form">("list");
+    const tabBaseClass = "flex-1 py-2.5 text-sm font-bold text-center border-b-2 transition-colors";
+    const tabActiveClass = "border-slate-900 text-slate-900";
+    const tabInactiveClass = "border-transparent text-gray-400";
+
     //クエリパラメータ取得
     const [searchParams, setSearchParams] = useSearchParams();
     const selectedId = searchParams.get("match_id");
     const selectedMatch = matches?.find((match) => match.id === Number(selectedId));
+
+    useEffect(()=>{
+        if(selectedMatch){
+            setActiveTab("form");
+        }
+    },[selectedMatch]);
 
     const selectedHomeTeamId = selectedMatch?.teams.find((team)=>team.is_home)?.team_id;
     const selectedAwayTeamId = selectedMatch?.teams.find((team)=>!team.is_home)?.team_id;
@@ -287,27 +299,69 @@ function ScheduleEdit() {
     return (
         <div>
             <Title />
-            <div className="grid grid-cols-2 gap-14 my-10 max-w-7xl mx-auto">
-                <ScheduleList
-                    matches={yearlyMatches}
-                    selectedYear={selectedYear}
-                    setSelectedYear={setSelectedYear}
-                    availableYears={availableYears}
-                />
-                <ScheduleForm
-                    onSubmit={handleSubmit}
-                    seasons={seasons}
-                    teams={teams}
-                    inputSeasonId={inputSeasonId} setInputSeasonId={setInputSeasonId}
-                    inputDate={inputDate} setInputDate={setInputDate}
-                    inputStartTime={inputStartTime} setInputStartTime={setInputStartTime}
-                    inputVenue={inputVenue} setInputVenue={setInputVenue}
-                    inputHomeTeamId={inputHomeTeamId} setInputHomeTeamId={setInputHomeTeamId}
-                    inputAwayTeamId={inputAwayTeamId} setInputAwayTeamId={setInputAwayTeamId}
-                    clearButton={handleNewButton}
-                    isEditing={!!selectedMatch}
-                    deleteSubmit={handleDelete}
-                />
+            <div className="w-full max-w-7xl mx-auto my-6 sm:my-10 px-4 sm:px-6">
+
+                {/* スマホ幅（sm未満） */}
+                <div className="sm:hidden flex flex-col gap-4">
+                    <div className="flex border-b border-gray-200">
+                        <button type="button" onClick={() => setActiveTab("list")}
+                            className={`${tabBaseClass} ${activeTab === "list" ? tabActiveClass : tabInactiveClass}`}>
+                            一覧
+                        </button>
+                        <button type="button" onClick={() => setActiveTab("form")}
+                            className={`${tabBaseClass} ${activeTab === "form" ? tabActiveClass : tabInactiveClass}`}>
+                            登録・編集
+                        </button>
+                    </div>
+
+                    {activeTab === "list" ? (
+                        <ScheduleList
+                            matches={yearlyMatches}
+                            selectedYear={selectedYear}
+                            setSelectedYear={setSelectedYear}
+                            availableYears={availableYears}
+                        />
+                    ) : (
+                        <ScheduleForm
+                            onSubmit={handleSubmit}
+                            seasons={seasons}
+                            teams={teams}
+                            inputSeasonId={inputSeasonId} setInputSeasonId={setInputSeasonId}
+                            inputDate={inputDate} setInputDate={setInputDate}
+                            inputStartTime={inputStartTime} setInputStartTime={setInputStartTime}
+                            inputVenue={inputVenue} setInputVenue={setInputVenue}
+                            inputHomeTeamId={inputHomeTeamId} setInputHomeTeamId={setInputHomeTeamId}
+                            inputAwayTeamId={inputAwayTeamId} setInputAwayTeamId={setInputAwayTeamId}
+                            clearButton={handleNewButton}
+                            isEditing={!!selectedMatch}
+                            deleteSubmit={handleDelete}
+                        />
+                    )}
+                </div>
+
+                {/* sm以上（既存のレイアウト） */}
+                <div className="hidden sm:grid sm:grid-cols-2 sm:gap-14">
+                    <ScheduleList
+                        matches={yearlyMatches}
+                        selectedYear={selectedYear}
+                        setSelectedYear={setSelectedYear}
+                        availableYears={availableYears}
+                    />
+                    <ScheduleForm
+                        onSubmit={handleSubmit}
+                        seasons={seasons}
+                        teams={teams}
+                        inputSeasonId={inputSeasonId} setInputSeasonId={setInputSeasonId}
+                        inputDate={inputDate} setInputDate={setInputDate}
+                        inputStartTime={inputStartTime} setInputStartTime={setInputStartTime}
+                        inputVenue={inputVenue} setInputVenue={setInputVenue}
+                        inputHomeTeamId={inputHomeTeamId} setInputHomeTeamId={setInputHomeTeamId}
+                        inputAwayTeamId={inputAwayTeamId} setInputAwayTeamId={setInputAwayTeamId}
+                        clearButton={handleNewButton}
+                        isEditing={!!selectedMatch}
+                        deleteSubmit={handleDelete}
+                    />
+                </div>
             </div>
         </div>
     )

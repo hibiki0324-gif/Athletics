@@ -64,11 +64,11 @@ function StatsRegisterForm({
     const [,setSearchParams] = useSearchParams();
 
     return(
-        <div className="h-full min-w-0 bg-white rounded-2xl shadow-md px-10 pt-5 border border-gray-300">
-            <div className="flex items-center justify-between mb-6">
-                <h1 className="font-bold text-2xl">個人成績登録フォーム</h1>
+        <div className="h-full min-w-0 bg-white rounded-2xl shadow-md px-4 sm:px-10 pt-4 sm:pt-5 border border-gray-300">
+            <div className="flex items-center justify-between mb-4 sm:mb-6">
+                <h1 className="font-bold text-lg sm:text-2xl">個人成績登録フォーム</h1>
                 <button
-                    className="px-5 py-2 text-base font-bold text-white bg-blue-500 border border-gray-300 rounded-lg transition-colors hover:bg-blue-600"
+                    className="px-3 py-1.5 sm:px-5 sm:py-2 text-sm sm:text-base font-bold text-white bg-blue-500 border border-gray-300 rounded-lg transition-colors hover:bg-blue-600"
                     onClick={clearButton}
                 >
                     選択解除
@@ -99,10 +99,10 @@ function StatsRegisterForm({
                 </div>
             ) : (
             <>
-            <div className="border-b border-gray-200 mb-6">
+            <div className="border-b border-gray-200 mb-4 sm:mb-6">
                 <ul className="flex gap-1">
                     <li
-                        className={`px-4 py-2 text-base font-semibold cursor-pointer border-b-2
+                        className={`px-2 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base font-semibold cursor-pointer border-b-2
                             ${activeTab === "lineup" ? "text-blue-800 border-blue-800" : "text-gray-600 border-transparent"}
                         `}
                         onClick={()=>setActiveTab("lineup")}
@@ -110,7 +110,7 @@ function StatsRegisterForm({
                         出場選手登録
                     </li>
                     <li
-                        className={`px-4 py-2 text-base font-semibold cursor-pointer border-b-2
+                        className={`px-2 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base font-semibold cursor-pointer border-b-2
                             ${activeTab === "batting" ? "text-blue-800 border-blue-800" : "text-gray-600 border-transparent"}
                         `}
                         onClick={()=>setActiveTab("batting")}
@@ -126,7 +126,7 @@ function StatsRegisterForm({
                 onSubmit={onSubmit}
             >
                 <div className="overflow-x-auto max-w-full">
-                    <table className="w-full border-collapse text-base text-center">
+                    <table className="w-full border-collapse text-sm sm:text-base text-center">
                         <thead>
                             <tr className="bg-gray-400">
                                 <th className="w-12 px-2 py-2 text-white font-semibold border border-gray-200 whitespace-nowrap">打順</th>
@@ -256,7 +256,7 @@ function StatsRegisterForm({
                 >
                     +打順を追加
                 </button>
-                <button className="self-center w-50 h-13 text-xl text-white bg-blue-500 rounded-md hover:opacity-90 mt-2">登録</button>
+                <button className="self-center w-full sm:w-50 h-12 sm:h-13 text-lg sm:text-xl text-white bg-blue-500 rounded-md hover:opacity-90 mt-2">登録</button>
             </form>
             )}
             {/* batting-statsフォーム */}
@@ -266,7 +266,7 @@ function StatsRegisterForm({
                 onSubmit={handleBattingSubmit}    
             >
                 <div className="overflow-x-auto max-w-full">
-                    <table className="w-full table-fixed border-collapse text-base text-center">
+                    <table className="w-full table-fixed border-collapse text-sm sm:text-base text-center">
                         <thead>
                             <tr className="bg-gray-400">
                                 <th className="w-44 px-2 py-2 text-white font-semibold border border-gray-200 whitespace-nowrap">選手名</th>
@@ -406,7 +406,7 @@ function StatsRegisterForm({
                         </tbody>
                     </table>
                 </div>
-                <button className="self-center w-50 h-13 text-xl text-white bg-blue-500 rounded-md hover:opacity-90 mt-2">登録</button>
+                <button className="self-center w-full sm:w-50 h-12 sm:h-13 text-lg sm:text-xl text-white bg-blue-500 rounded-md hover:opacity-90 mt-2">登録</button>
             </form>
             )}
             </>

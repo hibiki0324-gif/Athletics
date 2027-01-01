@@ -83,7 +83,7 @@ function ResultRegisterForm({
     //自チームスコア入力
     const myTeamRow = (
         <tr className="border-b border-gray-200 h-10">
-            <td className="px-2 py-1 text-left font-medium text-gray-700 border border-gray-200">
+            <td className="px-1 py-1 sm:px-2 sm:py-1 text-left font-medium text-gray-700 border border-gray-200 whitespace-nowrap">
                 {myTeam?.team_name}
             </td>
             {myInnings.map((runs,index)=>(
@@ -93,7 +93,7 @@ function ResultRegisterForm({
                         required
                         min={0}
                         value={runs}
-                        className="w-full h-8 text-center border border-gray-300 rounded"
+                        className="w-full h-7 sm:h-8 text-center border border-gray-300 rounded"
                         onChange={(e)=>{
                             const updated = [...myInnings];
                             updated[index] = Number(e.target.value);
@@ -109,7 +109,7 @@ function ResultRegisterForm({
     //相手チームスコア入力
     const awayTeamRow = (
         <tr className="border-b border-gray-200 h-10">
-            <td className="px-2 py-1 text-left font-medium text-gray-700 border border-gray-200">
+            <td className="px-1 py-1 sm:px-2 sm:py-1 text-left font-medium text-gray-700 border border-gray-200 whitespace-nowrap">
                 {awayTeam?.team_name}
             </td>
             {awayInnings.map((runs,index)=>(
@@ -119,7 +119,7 @@ function ResultRegisterForm({
                         required
                         min={0}
                         value={runs}
-                        className="w-full h-8 text-center border border-gray-300 rounded"
+                        className="w-full h-7 sm:h-8 text-center border border-gray-300 rounded"
                         onChange={(e)=>{
                             const updated = [...awayInnings];
                             updated[index] = Number(e.target.value);
@@ -133,12 +133,12 @@ function ResultRegisterForm({
     );
 
     return(
-        <div className="h-full bg-white rounded-2xl shadow-md px-10 pt-5 border border-gray-300">
-            <div className="flex items-center justify-between mb-6">
-                <h1 className="font-bold text-2xl">試合結果入力フォーム</h1>
+        <div className="h-full bg-white rounded-2xl shadow-md px-4 sm:px-10 pt-4 sm:pt-5 border border-gray-300">
+            <div className="flex items-center justify-between mb-4 sm:mb-6">
+                <h1 className="font-bold text-lg sm:text-2xl">試合結果入力フォーム</h1>
                 <button
                     type="button"
-                    className="px-5 py-2 text-base font-bold text-white bg-blue-500 border border-gray-300 rounded-lg transition-colors hover:bg-blue-600"
+                    className="px-3 py-1.5 sm:px-5 sm:py-2 text-sm sm:text-base font-bold text-white bg-blue-500 border border-gray-300 rounded-lg transition-colors hover:bg-blue-600"
                     onClick={clearButton}
                 >
                     選択解除
@@ -171,13 +171,13 @@ function ResultRegisterForm({
                 </div>
             ) : (
                 <form
-                    className="flex flex-col gap-6"
+                    className="flex flex-col gap-4 sm:gap-6"
                     onSubmit={onSubmit}
                 >
-                    <div className="flex flex-col gap-8 pb-8">
+                    <div className="flex flex-col gap-6 sm:gap-8 pb-8">
                         <div className="flex flex-col gap-3">
                             <h2 className="text-base font-bold text-slate-900">基本情報</h2>
-                            <div className="grid grid-cols-3 gap-4 text-base text-gray-700">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm sm:text-base text-gray-700">
                                 <div className="flex flex-col gap-1">
                                     <span className="text-sm font-bold text-gray-600">日付</span>
                                     <span>{selectedMatch.match_date.replaceAll("-", "/")}</span>
@@ -194,7 +194,7 @@ function ResultRegisterForm({
                         </div>
                         <div className="flex flex-col gap-3 border-t border-gray-100 pt-6">
                             <h2 className="text-base font-bold text-slate-900">対戦カード・最終スコア</h2>
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div className="flex flex-col gap-2">
                                     <label className="text-sm font-bold text-gray-600" htmlFor="myTeamScore">
                                         {`${myTeam.team_name}（自チーム）得点`}
@@ -228,18 +228,18 @@ function ResultRegisterForm({
                         <div className="flex flex-col gap-3 border-t border-gray-100 pt-6">
                             <h2 className="text-base font-bold text-slate-900">イニングスコア</h2>
                             <div className="overflow-x-auto">
-                                <table className="w-full border-collapse text-base text-center">
+                                <table className="w-full border-collapse text-sm sm:text-base text-center">
                                     <thead>
                                         <tr>
-                                            <th className="px-2 py-2 w-22 text-left text-gray-500 font-semibold border border-gray-200">TEAM</th>
-                                            <th className="px-2 py-2 w-8 text-gray-500 font-semibold border border-gray-200">1</th>
-                                            <th className="px-2 py-2 w-8 text-gray-500 font-semibold border border-gray-200">2</th>
-                                            <th className="px-2 py-2 w-8 text-gray-500 font-semibold border border-gray-200">3</th>
-                                            <th className="px-2 py-2 w-8 text-gray-500 font-semibold border border-gray-200">4</th>
-                                            <th className="px-2 py-2 w-8 text-gray-500 font-semibold border border-gray-200">5</th>
-                                            <th className="px-2 py-2 w-8 text-gray-500 font-semibold border border-gray-200">6</th>
-                                            <th className="px-2 py-2 w-8 text-gray-500 font-semibold border border-gray-200">7</th>
-                                            <th className="px-2 py-2 w-8 text-gray-700 font-bold border border-gray-200">R</th>
+                                            <th className="px-1 py-1 sm:px-2 sm:py-2 w-22 text-left text-gray-500 font-semibold border border-gray-200 whitespace-nowrap">TEAM</th>
+                                            <th className="px-1 py-1 sm:px-2 sm:py-2 w-8 text-gray-500 font-semibold border border-gray-200">1</th>
+                                            <th className="px-1 py-1 sm:px-2 sm:py-2 w-8 text-gray-500 font-semibold border border-gray-200">2</th>
+                                            <th className="px-1 py-1 sm:px-2 sm:py-2 w-8 text-gray-500 font-semibold border border-gray-200">3</th>
+                                            <th className="px-1 py-1 sm:px-2 sm:py-2 w-8 text-gray-500 font-semibold border border-gray-200">4</th>
+                                            <th className="px-1 py-1 sm:px-2 sm:py-2 w-8 text-gray-500 font-semibold border border-gray-200">5</th>
+                                            <th className="px-1 py-1 sm:px-2 sm:py-2 w-8 text-gray-500 font-semibold border border-gray-200">6</th>
+                                            <th className="px-1 py-1 sm:px-2 sm:py-2 w-8 text-gray-500 font-semibold border border-gray-200">7</th>
+                                            <th className="px-1 py-1 sm:px-2 sm:py-2 w-8 text-gray-700 font-bold border border-gray-200">R</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -261,7 +261,7 @@ function ResultRegisterForm({
                         <div className="flex flex-col gap-3 border-t border-gray-100 pt-6">
                             <h2 className="text-base font-bold text-slate-900">バッテリー</h2>
                             <div className="overflow-x-auto max-w-full">
-                                <table className="w-full border-collapse text-base text-center">
+                                <table className="w-full border-collapse text-sm sm:text-base text-center">
                                     <thead>
                                         <tr className="bg-gray-400">
                                             <th className="w-48 px-2 py-2 text-white font-semibold border border-gray-200 whitespace-nowrap">投手</th>
@@ -356,7 +356,7 @@ function ResultRegisterForm({
                         </div>
                         <div className="flex flex-col gap-3 border-t border-gray-100 pt-6">
                             <h2 className="text-base font-bold text-slate-900">責任投手</h2>
-                            <div className="grid grid-cols-3 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div className="flex flex-col gap-2">
                                     <label className="text-sm font-bold text-gray-600" htmlFor="winPitcher">勝利投手</label>
                                     <select
@@ -410,7 +410,7 @@ function ResultRegisterForm({
                         <div className="flex justify-center pt-4 mb-8">
                             <button
                                 type="submit"
-                                className="w-55 h-13 text-xl text-white bg-blue-500 rounded-md transition-colors hover:bg-blue-700"
+                                className="w-full sm:w-55 h-12 sm:h-13 text-lg sm:text-xl text-white bg-blue-500 rounded-md transition-colors hover:bg-blue-700"
                             >
                                 {hasResult ? "更新" : "登録"}
                             </button>

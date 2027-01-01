@@ -132,6 +132,18 @@ function ResultRegister(){
         setBatteryRow(batteryRow?.filter((_, i) => i !== index));
     }
 
+    //スマホ幅タブ切り替え（試合選択時は自動でフォームタブへ）
+    const [activeTab, setActiveTab] = useState<"list" | "form">("list");
+    const tabBaseClass = "flex-1 py-2.5 text-sm font-bold text-center border-b-2 transition-colors";
+    const tabActiveClass = "border-slate-900 text-slate-900";
+    const tabInactiveClass = "border-transparent text-gray-400";
+
+    useEffect(()=>{
+        if(selectedMatch){
+            setActiveTab("form");
+        }
+    },[selectedMatch]);
+
     //クエリパラメータ取得
     const [searchParams,setSearchParams] = useSearchParams();
     const selectedId = searchParams.get("result_id");
@@ -408,41 +420,97 @@ function ResultRegister(){
     return(
         <div>
             <Title />
-            <div className="grid grid-cols-[1fr_2fr] gap-14 my-10 max-w-7xl mx-auto">
-                <ResultList
-                    results={filterTeam}
-                    setSearchTeam={setSearchTeam}
-                />
-                <ResultRegisterForm
-                    onSubmit={handleSubmit}
-                    clearButton={clearButton}
-                    selectedMatch={selectedMatch}
-                    results={results}
-                    players={players}
-                    myTeamScore={myTeamScore}
-                    setMyTeamScore={setMyTeamScore}
-                    awayTeamScore={awayTeamScore}
-                    setAwayTeamScore={setAwayTeamScore}
-                    myInnings={myInnings}
-                    setMyInnings={setMyInnings}
-                    awayInnings={awayInnings}
-                    setAwayInnings={setAwayInnings}
-                    batteryRow={batteryRow}
-                    pitcherId={pitcherId}
-                    setPitcherId={setPitcherId}
-                    catcherId={catcherId}
-                    setCatcherId={setCatcherId}
-                    entryInning={entryInning}
-                    setEntryInning={setEntryInning}
-                    createBatteryRow={createBatteryRow}
-                    deleteBatteryRow={deleteBatteryRow}
-                    winPitcherId={winPitcherId}
-                    setWinPitcherId={setWinPitcherId}
-                    lossPitcherId={lossPitcherId}
-                    setLossPitcherId={setLossPitcherId}
-                    savePitcherId={savePitcherId}
-                    setSavePitcherId={setSavePitcherId}
-                />
+            <div className="w-full max-w-7xl mx-auto my-6 sm:my-10 px-4 sm:px-6">
+
+                {/* スマホ幅（sm未満） */}
+                <div className="sm:hidden flex flex-col gap-4">
+                    <div className="flex border-b border-gray-200">
+                        <button type="button" onClick={() => setActiveTab("list")}
+                            className={`${tabBaseClass} ${activeTab === "list" ? tabActiveClass : tabInactiveClass}`}>
+                            一覧
+                        </button>
+                        <button type="button" onClick={() => setActiveTab("form")}
+                            className={`${tabBaseClass} ${activeTab === "form" ? tabActiveClass : tabInactiveClass}`}>
+                            登録・編集
+                        </button>
+                    </div>
+
+                    {activeTab === "list" ? (
+                        <ResultList
+                            results={filterTeam}
+                            setSearchTeam={setSearchTeam}
+                        />
+                    ) : (
+                        <ResultRegisterForm
+                            onSubmit={handleSubmit}
+                            clearButton={clearButton}
+                            selectedMatch={selectedMatch}
+                            results={results}
+                            players={players}
+                            myTeamScore={myTeamScore}
+                            setMyTeamScore={setMyTeamScore}
+                            awayTeamScore={awayTeamScore}
+                            setAwayTeamScore={setAwayTeamScore}
+                            myInnings={myInnings}
+                            setMyInnings={setMyInnings}
+                            awayInnings={awayInnings}
+                            setAwayInnings={setAwayInnings}
+                            batteryRow={batteryRow}
+                            pitcherId={pitcherId}
+                            setPitcherId={setPitcherId}
+                            catcherId={catcherId}
+                            setCatcherId={setCatcherId}
+                            entryInning={entryInning}
+                            setEntryInning={setEntryInning}
+                            createBatteryRow={createBatteryRow}
+                            deleteBatteryRow={deleteBatteryRow}
+                            winPitcherId={winPitcherId}
+                            setWinPitcherId={setWinPitcherId}
+                            lossPitcherId={lossPitcherId}
+                            setLossPitcherId={setLossPitcherId}
+                            savePitcherId={savePitcherId}
+                            setSavePitcherId={setSavePitcherId}
+                        />
+                    )}
+                </div>
+
+                {/* sm以上（既存のレイアウト） */}
+                <div className="hidden sm:grid sm:grid-cols-[1fr_2fr] sm:gap-14">
+                    <ResultList
+                        results={filterTeam}
+                        setSearchTeam={setSearchTeam}
+                    />
+                    <ResultRegisterForm
+                        onSubmit={handleSubmit}
+                        clearButton={clearButton}
+                        selectedMatch={selectedMatch}
+                        results={results}
+                        players={players}
+                        myTeamScore={myTeamScore}
+                        setMyTeamScore={setMyTeamScore}
+                        awayTeamScore={awayTeamScore}
+                        setAwayTeamScore={setAwayTeamScore}
+                        myInnings={myInnings}
+                        setMyInnings={setMyInnings}
+                        awayInnings={awayInnings}
+                        setAwayInnings={setAwayInnings}
+                        batteryRow={batteryRow}
+                        pitcherId={pitcherId}
+                        setPitcherId={setPitcherId}
+                        catcherId={catcherId}
+                        setCatcherId={setCatcherId}
+                        entryInning={entryInning}
+                        setEntryInning={setEntryInning}
+                        createBatteryRow={createBatteryRow}
+                        deleteBatteryRow={deleteBatteryRow}
+                        winPitcherId={winPitcherId}
+                        setWinPitcherId={setWinPitcherId}
+                        lossPitcherId={lossPitcherId}
+                        setLossPitcherId={setLossPitcherId}
+                        savePitcherId={savePitcherId}
+                        setSavePitcherId={setSavePitcherId}
+                    />
+                </div>
             </div>
         </div>
     )

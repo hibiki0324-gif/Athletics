@@ -17,16 +17,16 @@ function ScheduleList({matches,selectedYear,setSelectedYear,availableYears}:Sche
     const matchCount = matches?.length ?? 0;
 
     return(
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-5 flex flex-col gap-4">
+        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-4 sm:p-5 flex flex-col gap-4">
             <div className="flex items-center justify-between">
-                <h1 className="text-2xl font-bold text-slate-900">試合日程一覧</h1>
-                <span className="text-base text-gray-500">{`全${matchCount}件`}</span>
+                <h1 className="text-lg sm:text-2xl font-bold text-slate-900">試合日程一覧</h1>
+                <span className="text-sm sm:text-base text-gray-500">{`全${matchCount}件`}</span>
             </div>
 
             <div className="my-1">
                 <label htmlFor="scheduleYear" className="sr-only">表示する年</label>
                 <select
-                    className="w-full px-3 py-2 text-base border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-700"
+                    className="w-full px-3 py-2 text-sm sm:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-700"
                     id="scheduleYear"
                     value={selectedYear}
                     onChange={(e)=>setSelectedYear(e.target.value)}
@@ -38,7 +38,7 @@ function ScheduleList({matches,selectedYear,setSelectedYear,availableYears}:Sche
             </div>
 
             <div className="overflow-y-auto max-h-100 my-1">
-                <table className="w-full border-collapse text-base">
+                <table className="w-full border-collapse text-sm sm:text-base">
                     <thead>
                         <tr>
                             <td className="text-left">日付</td>
@@ -58,13 +58,13 @@ function ScheduleList({matches,selectedYear,setSelectedYear,availableYears}:Sche
                                     }`}
                                     onClick={()=>setSearchParams({match_id:String(match.id)})}
                                     >
-                                    <th className="w-28 px-3 py-3 text-left font-medium text-gray-500 whitespace-nowrap">
+                                    <th className="w-28 px-2 py-2 sm:px-3 sm:py-3 text-left font-medium text-gray-500 whitespace-nowrap">
                                         {match.match_date}
                                     </th>
-                                    <td className="px-3 py-3 text-left font-medium text-slate-900 whitespace-nowrap">
+                                    <td className="px-2 py-2 sm:px-3 sm:py-3 text-left font-medium text-slate-900 whitespace-nowrap">
                                         {`${homeTeam?.team_name ?? "未定"} vs ${awayTeam?.team_name ?? "未定"}`}
                                     </td>
-                                    <td className="px-3 py-3 text-left text-slate-900 max-w-32 truncate">
+                                    <td className="px-2 py-2 sm:px-3 sm:py-3 text-left text-slate-900 max-w-32 truncate">
                                         {match.venue ?? "未定"}
                                     </td>
                                 </tr>
