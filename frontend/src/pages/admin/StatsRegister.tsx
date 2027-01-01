@@ -162,6 +162,18 @@ function StatsRegister() {
     //選択解除ボタン
     const clearButton = () => setSearchParams({});
 
+    //スマホ幅タブ切り替え（試合選択時は自動でフォームタブへ）
+    const [activeTab, setActiveTab] = useState<"list" | "form">("list");
+    const tabBaseClass = "flex-1 py-2.5 text-sm font-bold text-center border-b-2 transition-colors";
+    const tabActiveClass = "border-slate-900 text-slate-900";
+    const tabInactiveClass = "border-transparent text-gray-400";
+
+    useEffect(()=>{
+        if(selectedId){
+            setActiveTab("form");
+        }
+    },[selectedId]);
+
     //selectedIdが変わると空or既存データ読み込み
     useEffect(() => {
         setLineupRow([]);
@@ -426,37 +438,89 @@ function StatsRegister() {
     return (
         <div>
             <Title />
-            <div className="grid grid-cols-[1fr_2fr] gap-14 my-10 max-w-7xl mx-auto">
-                <StatsList
-                    results={filterTeam}
-                    setSearchTeam={setSearchTeam}
-                />
-                <StatsRegisterForm
-                    results={results}
-                    players={players}
-                    positions={positions}
-                    battingOrder={battingOrder}
-                    lineupRow={lineupRow}
-                    setBattingOrder={setBattingOrder}
-                    playerId={playerId}
-                    setPlayerId={setPlayerId}
-                    positionId={positionId}
-                    setPositionId={setPositionId}
-                    isStarter={isStarter}
-                    setIsStarter={setIsStarter}
-                    entryInning={entryInning}
-                    setEntryInning={setEntryInning}
-                    exitInning={exitInning}
-                    setExitInning={setExitInning}
-                    createRow={createRow}
-                    deleteRow={deleteRow}
-                    onSubmit={handleSubmit}
-                    matchBattingStat={matchBattingStat}
-                    updateBattingStat={updateBattingStat}
-                    handleBattingSubmit={handleBattingSubmit}
-                    selectedId={selectedId}
-                    clearButton={clearButton}
-                />
+            <div className="w-full max-w-7xl mx-auto my-6 sm:my-10 px-4 sm:px-6">
+
+                {/* スマホ幅（sm未満） */}
+                <div className="sm:hidden flex flex-col gap-4">
+                    <div className="flex border-b border-gray-200">
+                        <button type="button" onClick={() => setActiveTab("list")}
+                            className={`${tabBaseClass} ${activeTab === "list" ? tabActiveClass : tabInactiveClass}`}>
+                            一覧
+                        </button>
+                        <button type="button" onClick={() => setActiveTab("form")}
+                            className={`${tabBaseClass} ${activeTab === "form" ? tabActiveClass : tabInactiveClass}`}>
+                            登録・編集
+                        </button>
+                    </div>
+
+                    {activeTab === "list" ? (
+                        <StatsList
+                            results={filterTeam}
+                            setSearchTeam={setSearchTeam}
+                        />
+                    ) : (
+                        <StatsRegisterForm
+                            results={results}
+                            players={players}
+                            positions={positions}
+                            battingOrder={battingOrder}
+                            lineupRow={lineupRow}
+                            setBattingOrder={setBattingOrder}
+                            playerId={playerId}
+                            setPlayerId={setPlayerId}
+                            positionId={positionId}
+                            setPositionId={setPositionId}
+                            isStarter={isStarter}
+                            setIsStarter={setIsStarter}
+                            entryInning={entryInning}
+                            setEntryInning={setEntryInning}
+                            exitInning={exitInning}
+                            setExitInning={setExitInning}
+                            createRow={createRow}
+                            deleteRow={deleteRow}
+                            onSubmit={handleSubmit}
+                            matchBattingStat={matchBattingStat}
+                            updateBattingStat={updateBattingStat}
+                            handleBattingSubmit={handleBattingSubmit}
+                            selectedId={selectedId}
+                            clearButton={clearButton}
+                        />
+                    )}
+                </div>
+
+                {/* sm以上（既存のレイアウト） */}
+                <div className="hidden sm:grid sm:grid-cols-[1fr_2fr] sm:gap-14">
+                    <StatsList
+                        results={filterTeam}
+                        setSearchTeam={setSearchTeam}
+                    />
+                    <StatsRegisterForm
+                        results={results}
+                        players={players}
+                        positions={positions}
+                        battingOrder={battingOrder}
+                        lineupRow={lineupRow}
+                        setBattingOrder={setBattingOrder}
+                        playerId={playerId}
+                        setPlayerId={setPlayerId}
+                        positionId={positionId}
+                        setPositionId={setPositionId}
+                        isStarter={isStarter}
+                        setIsStarter={setIsStarter}
+                        entryInning={entryInning}
+                        setEntryInning={setEntryInning}
+                        exitInning={exitInning}
+                        setExitInning={setExitInning}
+                        createRow={createRow}
+                        deleteRow={deleteRow}
+                        onSubmit={handleSubmit}
+                        matchBattingStat={matchBattingStat}
+                        updateBattingStat={updateBattingStat}
+                        handleBattingSubmit={handleBattingSubmit}
+                        selectedId={selectedId}
+                        clearButton={clearButton}
+                    />
+                </div>
             </div>
         </div>
     )

@@ -79,6 +79,18 @@ function PlayerRegister() {
 
     },[selectedPlayer]);
 
+    //スマホ幅タブ切り替え（選手選択時は自動でフォームタブへ）
+    const [activeTab, setActiveTab] = useState<"list" | "form">("list");
+    const tabBaseClass = "flex-1 py-2.5 text-sm font-bold text-center border-b-2 transition-colors";
+    const tabActiveClass = "border-slate-900 text-slate-900";
+    const tabInactiveClass = "border-transparent text-gray-400";
+
+    useEffect(()=>{
+        if(selectedPlayer){
+            setActiveTab("form");
+        }
+    },[selectedPlayer]);
+
     //リダイレクトフック
     const navigate = useNavigate();
 
@@ -285,24 +297,69 @@ function PlayerRegister() {
     return (
         <div>
             <Title />
-            <div className="grid grid-cols-2 gap-14 my-10 max-w-7xl mx-auto">
-                <PlayerList 
-                    players={filterPlayer}
-                    setSearchPlayer={setSearchPlayer}
-                />
-                <PlayerRegisterForm
-                    onSubmit={handleSubmit}
-                    positions={positions}
-                    inputName={inputName} setInputName={setInputName}
-                    inputNumber={inputNumber} setInputNumber={setInputNumber}
-                    inputThrowing={inputThrowing} setInputThrowing={setInputThrowing}
-                    inputBatting={inputBatting} setInputBatting={setInputBatting}
-                    inputPositions={inputPositions} setInputPositions={setInputPositions}
-                    inputImage={inputImage} setInputImage={setInputImage}
-                    clearButton={clearButton}
-                    isEditing={!!selectedPlayer}
-                    deleteSubmit={handleDelete}
-                />
+            <div className="w-full max-w-7xl mx-auto my-6 sm:my-10 px-4 sm:px-6">
+
+                {/* スマホ幅（sm未満） */}
+                <div className="sm:hidden flex flex-col gap-4">
+                    <div className="flex border-b border-gray-200">
+                        <button
+                            type="button"
+                            onClick={() => setActiveTab("list")}
+                            className={`${tabBaseClass} ${activeTab === "list" ? tabActiveClass : tabInactiveClass}`}
+                        >
+                            一覧
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setActiveTab("form")}
+                            className={`${tabBaseClass} ${activeTab === "form" ? tabActiveClass : tabInactiveClass}`}
+                        >
+                            登録・編集
+                        </button>
+                    </div>
+
+                    {activeTab === "list" ? (
+                        <PlayerList
+                            players={filterPlayer}
+                            setSearchPlayer={setSearchPlayer}
+                        />
+                    ) : (
+                        <PlayerRegisterForm
+                            onSubmit={handleSubmit}
+                            positions={positions}
+                            inputName={inputName} setInputName={setInputName}
+                            inputNumber={inputNumber} setInputNumber={setInputNumber}
+                            inputThrowing={inputThrowing} setInputThrowing={setInputThrowing}
+                            inputBatting={inputBatting} setInputBatting={setInputBatting}
+                            inputPositions={inputPositions} setInputPositions={setInputPositions}
+                            inputImage={inputImage} setInputImage={setInputImage}
+                            clearButton={clearButton}
+                            isEditing={!!selectedPlayer}
+                            deleteSubmit={handleDelete}
+                        />
+                    )}
+                </div>
+
+                {/* sm以上（既存のレイアウト） */}
+                <div className="hidden sm:grid sm:grid-cols-2 sm:gap-14">
+                    <PlayerList
+                        players={filterPlayer}
+                        setSearchPlayer={setSearchPlayer}
+                    />
+                    <PlayerRegisterForm
+                        onSubmit={handleSubmit}
+                        positions={positions}
+                        inputName={inputName} setInputName={setInputName}
+                        inputNumber={inputNumber} setInputNumber={setInputNumber}
+                        inputThrowing={inputThrowing} setInputThrowing={setInputThrowing}
+                        inputBatting={inputBatting} setInputBatting={setInputBatting}
+                        inputPositions={inputPositions} setInputPositions={setInputPositions}
+                        inputImage={inputImage} setInputImage={setInputImage}
+                        clearButton={clearButton}
+                        isEditing={!!selectedPlayer}
+                        deleteSubmit={handleDelete}
+                    />
+                </div>
             </div>
         </div>
     )

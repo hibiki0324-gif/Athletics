@@ -46,23 +46,23 @@ function ScheduleForm({
     const activeTeams = teams?.filter((team)=>team.is_active);
 
     return(
-        <div className="h-full bg-white rounded-2xl shadow-md px-10 pt-5 border border-gray-300">
-                <div className="flex items-center justify-between mb-6">
-                    <h1 className="font-bold text-2xl">試合日程フォーム</h1>
+        <div className="h-full bg-white rounded-2xl shadow-md px-4 sm:px-10 pt-4 sm:pt-5 border border-gray-300">
+                <div className="flex items-center justify-between mb-4 sm:mb-6">
+                    <h1 className="font-bold text-lg sm:text-2xl">試合日程フォーム</h1>
                     <button
                         type="button"
                         onClick={clearButton}
-                        className="px-5 py-2 text-base font-bold text-white bg-blue-500 border border-gray-300 rounded-lg transition-colors hover:bg-blue-600"
+                        className="px-3 py-1.5 sm:px-5 sm:py-2 text-sm sm:text-base font-bold text-white bg-blue-500 border border-gray-300 rounded-lg transition-colors hover:bg-blue-600"
                     >
                         新規登録
                     </button>
                 </div>
                 <form
-                    className="flex flex-col gap-6"
+                    className="flex flex-col gap-4 sm:gap-6"
                     onSubmit={onSubmit}
                 >
                     <div className="flex flex-col gap-2">
-                        <label className="text-xl font-bold" htmlFor="season_id">シーズン</label>
+                        <label className="text-base sm:text-xl font-bold" htmlFor="season_id">シーズン</label>
                         <select
                             className="w-full h-10 px-3 border border-gray-300 rounded-md"
                             id="season_id"
@@ -77,9 +77,9 @@ function ScheduleForm({
                             ))}
                         </select>
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="flex flex-col gap-2">
-                            <label className="text-xl font-bold" htmlFor="match_date">試合日</label>
+                            <label className="text-base sm:text-xl font-bold" htmlFor="match_date">試合日</label>
                             <input
                                 className="w-full h-10 px-3 border border-gray-300 rounded-md"
                                 type="date"
@@ -91,7 +91,7 @@ function ScheduleForm({
                             />
                         </div>
                         <div className="flex flex-col gap-2">
-                            <label className="text-xl font-bold" htmlFor="start_time">開始時刻</label>
+                            <label className="text-base sm:text-xl font-bold" htmlFor="start_time">開始時刻</label>
                             <input
                                 className="w-full h-10 px-3 border border-gray-300 rounded-md"
                                 type="time"
@@ -103,7 +103,7 @@ function ScheduleForm({
                         </div>
                     </div>
                     <div className="flex flex-col gap-2">
-                        <label className="text-xl font-bold" htmlFor="venue">球場</label>
+                        <label className="text-base sm:text-xl font-bold" htmlFor="venue">球場</label>
                         <input
                             className="w-full h-10 px-3 border border-gray-300 rounded-md"
                             type="text"
@@ -113,9 +113,9 @@ function ScheduleForm({
                             value={inputVenue}
                         />
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="flex flex-col gap-2">
-                            <label className="text-xl font-bold" htmlFor="home_team_id">ホーム</label>
+                            <label className="text-base sm:text-xl font-bold" htmlFor="home_team_id">ホーム</label>
                             <select
                                 className="w-full h-10 px-3 border border-gray-300 rounded-md"
                                 id="home_team_id"
@@ -131,7 +131,7 @@ function ScheduleForm({
                             </select>
                         </div>
                         <div className="flex flex-col gap-2">
-                            <label className="text-xl font-bold" htmlFor="away_team_id">ビジター</label>
+                            <label className="text-base sm:text-xl font-bold" htmlFor="away_team_id">ビジター</label>
                             <select
                                 className="w-full h-10 px-3 border border-gray-300 rounded-md"
                                 id="away_team_id"
@@ -151,14 +151,14 @@ function ScheduleForm({
                             <div className="flex justify-center gap-4 pt-4 mb-8">
                                 <button
                                     type="submit"
-                                    className="w-40 h-13 text-xl text-white bg-blue-500 rounded-md transition-colors hover:bg-blue-700"
+                                    className="w-full sm:w-40 h-12 sm:h-13 text-lg sm:text-xl text-white bg-blue-500 rounded-md transition-colors hover:bg-blue-700"
                                 >
                                     更新
                                 </button>
                                 <button
                                     type="button"
                                     onClick={deleteSubmit}
-                                    className="w-40 h-13 text-xl text-white bg-red-500 rounded-md transition-colors hover:bg-red-700"
+                                    className="w-full sm:w-40 h-12 sm:h-13 text-lg sm:text-xl text-white bg-red-500 rounded-md transition-colors hover:bg-red-700"
                                 >
                                     削除
                                 </button>
@@ -166,7 +166,7 @@ function ScheduleForm({
                     ):(
                         <div className="flex justify-center pt-4 mb-8">
                             <button
-                                className="w-50 h-13 text-xl text-white bg-blue-500 rounded-md hover:opacity-90"
+                                className="w-full sm:w-50 h-12 sm:h-13 text-lg sm:text-xl text-white bg-blue-500 rounded-md hover:opacity-90"
                                 type="submit"
                             >
                                 登録
