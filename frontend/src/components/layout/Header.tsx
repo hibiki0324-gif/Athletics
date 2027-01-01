@@ -198,11 +198,13 @@ function Header() {
             >
                 <div></div>
                 <div className="flex justify-center mt-[10px]">
-                    <img
-                        src={logo}
-                        alt="チームlogo"
-                        className="w-[20%] h-auto"
-                    />
+                    <Link to="/" className="w-[20%]">
+                        <img
+                            src={logo}
+                            alt="チームlogo"
+                            className="w-full h-auto"
+                        />
+                    </Link>
                 </div>
                 <div className="flex justify-end pr-[50px] gap-6 font-medium text-lg">
                     {isLoggedIn ? (
@@ -280,14 +282,14 @@ function Header() {
 
             {/* コンパクトヘッダー（sm未満） */}
             <div className="relative flex items-center h-14 px-4 sm:hidden">
-                <div className="flex items-center gap-2">
+                <Link to="/" className="flex items-center gap-2">
                     <img
                         src={logo}
                         alt="チームlogo"
                         className="h-12 w-auto shrink-0"
                     />
                     <span className="text-base font-bold text-slate-900">Athletics</span>
-                </div>
+                </Link>
                 <button
                     type="button"
                     onClick={() => setIsMenuOpen((open) => !open)}
