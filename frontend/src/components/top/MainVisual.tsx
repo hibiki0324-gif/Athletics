@@ -88,7 +88,7 @@ function MainVisual() {
     const innings = [1,2,3,4,5,6,7];
 
     return (
-        <div className='relative w-full h-[420px] sm:h-[500px] overflow-hidden flex items-center justify-center'>
+        <div className='relative w-full h-[220px] sm:h-[500px] overflow-hidden flex items-center justify-center'>
             <img src={main} alt="試合風景・チーム写真" className="absolute inset-0 w-full h-full object-cover" />
             <div className="relative z-10 bg-black/75 rounded-lg w-[90%] sm:w-[65%]">
                 <div className="flex flex-wrap items-baseline gap-x-2 px-4 pt-3 pb-3 sm:px-6 sm:pt-4 sm:pb-4">
