@@ -18,6 +18,7 @@ FrontendとBackendを分離し、Backend APIを介してMySQLのデータを取�
 - 試合ごとの先発・出場情報
 - 投手の勝敗・セーブ情報
 - シーズン情報
+- 管理者ログイン・管理画面
 
 システムは以下の3層構成を基本とします。
 
@@ -65,18 +66,40 @@ GitHubを使用してソースコードを管理し、機能単位でfeatureブ�
 
 # 3. 技術構成
 
+## Frontend
+
 | 項目 | 技術 |
 | --- | --- |
-| Frontend | React |
-| Frontend Build Tool | Vite |
-| Backend | FastAPI |
-| Backend Language | Python |
-| ORM | SQLAlchemy |
+| 言語 | TypeScript 6 |
+| UIライブラリ | React 19（React Compilerを使用） |
+| ビルドツール | Vite 8 |
+| CSS | Tailwind CSS 4 |
+| ルーティング | React Router 7 |
+| Lint | Oxlint |
+| パッケージ管理 | npm |
+
+## Backend
+
+| 項目 | 技術 |
+| --- | --- |
+| 言語 | Python 3.12 |
+| フレームワーク | FastAPI / Uvicorn |
+| ORM | SQLAlchemy（MySQLドライバはPyMySQL） |
+| 認証 | JWT（PyJWT）をCookieで管理、CSRFトークンによる検証 |
+| パスワードのハッシュ化 | passlib（bcrypt） |
+| APIドキュメント | Swagger UI（開発環境のみ） |
+| パッケージ管理 | pip |
+
+## Database・インフラ
+
+| 項目 | 技術 |
+| --- | --- |
 | Database | MySQL 8.0 |
-| API Documentation | Swagger UI |
-| Container | Docker / Docker Compose |
-| Package Management | npm / pip |
-| Source Control | Git / GitHub |
+| コンテナ | Docker / Docker Compose |
+| Webサーバー（本番） | Caddy 2（HTTPS・静的配信・リバースプロキシ） |
+| 公開先 | VPS |
+| CI/CD | GitHub Actions（自動デプロイ、PRのDiscord通知） |
+| ソースコード管理 | Git / GitHub |
 
 ---
 
@@ -86,13 +109,10 @@ GitHubを使用してソースコードを管理し、機能単位でfeatureブ�
 | --- | --- |
 | OS | macOS |
 | Editor | Visual Studio Code |
-| Frontend | React + Vite |
-| Backend | FastAPI + Python |
-| ORM | SQLAlchemy |
-| Database | MySQL 8.0 |
-| API Documentation | Swagger UI |
-| Container | Docker |
-| Package Management | npm / pip |
+| Node.js | 22.12以上（本番ビルドはNode.js 22を使用） |
+| Docker | Docker Desktop |
+
+BackendのPythonとMySQLはDockerコンテナ内で動作するため、個別のインストールは不要です。
 
 ---
 
@@ -154,41 +174,38 @@ DatabaseへのアクセスはBackendが担当します。
 
 ```text
 Athletics
+├── .github
+│   └── workflows
+│       ├── deploy.yml           # mainへのpushで本番デプロイ
+│       └── discord-notify.yml   # PRの作成・マージをDiscordへ通知
+│
 ├── frontend
 │   ├── src
-│   │   ├── components
+│   │   ├── assets               # 画像
+│   │   ├── components           # 画面ごとのコンポーネント
+│   │   ├── context              # 認証状態の管理
+│   │   ├── hooks                # カスタムフック
 │   │   ├── pages
-│   │   ├── types
-│   │   └── assets
+│   │   │   ├── admin            # 管理画面
+│   │   │   └── public           # 公開ページ・ログイン
+│   │   ├── types                # 型定義
+│   │   ├── utils                # API接続先・CSRFなどの共通処理
+│   │   └── App.tsx              # ルーティング
+│   ├── .env.example
 │   ├── package.json
-│   └── package-lock.json
+│   └── vite.config.ts
 │
 ├── backend
 │   ├── app
-│   │   └── database.py
-│   ├── models
-│   │   ├── match.py
-│   │   ├── match_batting_stat.py
-│   │   ├── match_battery.py
-│   │   ├── match_inning.py
-│   │   ├── match_lineup_entry.py
-│   │   ├── match_pitching_decision.py
-│   │   ├── match_team.py
-│   │   ├── player.py
-│   │   ├── player_position.py
-│   │   ├── position.py
-│   │   ├── season.py
-│   │   └── team.py
-│   ├── routers
-│   │   ├── players.py
-│   │   ├── positions.py
-│   │   ├── seasons.py
-│   │   └── teams.py
-│   ├── schemas
-│   │   ├── player.py
-│   │   ├── position.py
-│   │   ├── season.py
-│   │   └── team.py
+│   │   └── database.py          # Database接続
+│   ├── models                   # SQLAlchemyのModel
+│   ├── routers                  # APIのエンドポイント
+│   ├── schemas                  # リクエスト・レスポンスの定義
+│   ├── services
+│   │   └── auth.py              # 認証・認可
+│   ├── scripts
+│   │   └── create_admin.py      # 管理者ユーザーの作成
+│   ├── .env.example
 │   ├── main.py
 │   └── requirements.txt
 │
@@ -196,12 +213,16 @@ Athletics
 │   └── init.sql
 │
 ├── docker
-│   └── python
-│       └── Dockerfile
+│   ├── caddy                    # 本番用（Frontendのビルドと配信）
+│   └── python                   # Backend用
 │
-├── docker-compose.yml
+├── .env.example
+├── docker-compose.yml           # 開発環境
+├── docker-compose.prod.yml      # 本番環境
 └── README.md
 ```
+
+`docker/php`、`docker/apache`、`public/index.php`は現在の構成では使用していません。
 
 ---
 
@@ -211,8 +232,9 @@ BackendはFrontendとDatabaseの間に位置し、以下を担当します。
 
 - REST APIの提供
 - リクエストデータのバリデーション
+- ログイン認証・管理者権限の確認
 - Databaseへのアクセス
-- データの取得・登録・更新
+- データの取得・登録・更新・削除
 - SQLAlchemyによるORM処理
 - APIレスポンスの生成
 
@@ -264,6 +286,7 @@ Databaseには、チーム・選手・試合・成績などの永続データを
 | match_batting_stats | 試合ごとの打撃成績 |
 | match_pitching_decisions | 勝敗・セーブ情報 |
 | match_batteries | 試合中のバッテリー履歴 |
+| users | ログインユーザー・管理者権限 |
 
 詳細なDB設計については、`database/README.md`を参照してください。
 
@@ -278,7 +301,7 @@ Databaseには、チーム・選手・試合・成績などの永続データを
 - Git
 - Docker Desktop
 - Visual Studio Code
-- Node.js
+- Node.js（22.12以上）
 - npm
 
 確認コマンド：
@@ -351,7 +374,55 @@ git branch
 
 ---
 
-# 13. Docker起動
+# 13. 環境変数の設定とDocker起動
+
+## 13.1 環境変数ファイルの作成
+
+初回のみ、プロジェクトルートで以下を実行し、3つの`.env`を作成します。
+
+```bash
+cp .env.example .env
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+```
+
+作成後、それぞれの値を設定します。
+
+`.env`（Database接続）
+
+| 変数 | 開発環境での設定 |
+| --- | --- |
+| `DB_HOST` | `db` |
+| `DB_DATABASE` | `athletics` |
+| `DB_USERNAME` | 任意のユーザー名（`root`以外） |
+| `DB_PASSWORD` | 任意のパスワード |
+| `MYSQL_ROOT_PASSWORD` | 任意のrootパスワード |
+| `DOMAIN` | 空のまま（本番環境のみ使用） |
+
+`backend/.env`（認証・CORS）
+
+| 変数 | 開発環境での設定 |
+| --- | --- |
+| `CORS_ALLOW_ORIGINS` | `http://localhost:5173` |
+| `JWT_SECRET_KEY` | 推測されにくいランダムな文字列 |
+| `COOKIE_SECURE` | `false` |
+| `ENVIRONMENT` | `development` |
+
+`JWT_SECRET_KEY`は以下のコマンドなどで生成できます。
+
+```bash
+openssl rand -hex 32
+```
+
+`frontend/.env`（APIの接続先）
+
+| 変数 | 開発環境での設定 |
+| --- | --- |
+| `VITE_API_BASE_URL` | `http://localhost:8000` |
+
+`.env`はGit管理対象外です。Commitしないでください。
+
+## 13.2 Docker起動
 
 プロジェクトルートで以下を実行します。
 
@@ -464,6 +535,20 @@ Backendは以下でアクセスできます。
 http://localhost:8000
 ```
 
+## 管理者ユーザーの作成
+
+管理画面を使用するには、管理者ユーザーが必要です。初期データには含まれていないため、以下のコマンドで作成します。
+
+```bash
+docker compose exec backend python scripts/create_admin.py
+```
+
+ログインIDとパスワード（8文字以上）を入力すると作成されます。作成後、以下からログインできます。
+
+```text
+http://localhost:5173/login
+```
+
 ---
 
 # 18. Backend API確認
@@ -482,57 +567,94 @@ Swagger UIでは、ブラウザ上からAPIを実行できます。
 GET
 POST
 PUT
+DELETE
 ```
 
 などのAPIを選択し、`Try it out`からリクエストを送信できます。
+
+登録・更新・削除のAPIは、管理者のログインに加えて`X-CSRF-Token`ヘッダーが必要です。Swagger UIにはこのヘッダーの入力欄がないため、管理画面から確認してください。
+
+Swagger UIは開発環境専用です。本番環境（`ENVIRONMENT=production`）では無効になります。
 
 ---
 
 # 19. API一覧
 
-現在実装されている主なAPIは以下です。
+現在実装されているAPIは以下です。「管理者」が「必要」のAPIは、管理者のログインとCSRFトークンが必要です。
+
+## Auth
+
+| Method | Endpoint | 内容 | 管理者 |
+| --- | --- | --- | --- |
+| POST | `/auth/login` | ログイン | - |
+| POST | `/auth/logout` | ログアウト | - |
+| GET | `/auth/me` | ログイン中のユーザー取得（要ログイン） | - |
 
 ## Players
 
-| Method | Endpoint | 内容 |
-| --- | --- | --- |
-| GET | `/players` | 選手一覧取得 |
-| GET | `/players/{player_id}` | 選手詳細取得 |
-| POST | `/players` | 選手登録 |
-| PUT | `/players/{player_id}` | 選手更新 |
-| GET | `/players/{player_id}/positions` | 選手の守備位置取得 |
-| PUT | `/players/{player_id}/positions` | 選手の守備位置更新 |
+| Method | Endpoint | 内容 | 管理者 |
+| --- | --- | --- | --- |
+| GET | `/players` | 選手一覧取得 | - |
+| GET | `/players/{player_id}` | 選手詳細取得 | - |
+| POST | `/players` | 選手登録 | 必要 |
+| PUT | `/players/{player_id}` | 選手更新 | 必要 |
+| GET | `/players/{player_id}/positions` | 選手の守備位置取得 | - |
+| PUT | `/players/{player_id}/positions` | 選手の守備位置更新 | 必要 |
 
 ## Positions
 
-| Method | Endpoint | 内容 |
-| --- | --- | --- |
-| GET | `/positions` | 守備位置一覧取得 |
+| Method | Endpoint | 内容 | 管理者 |
+| --- | --- | --- | --- |
+| GET | `/positions` | 守備位置一覧取得 | - |
 
 ## Seasons
 
-| Method | Endpoint | 内容 |
-| --- | --- | --- |
-| GET | `/seasons` | シーズン一覧取得 |
+| Method | Endpoint | 内容 | 管理者 |
+| --- | --- | --- | --- |
+| GET | `/seasons` | シーズン一覧取得 | - |
+| GET | `/seasons/{season_id}` | シーズン詳細取得 | - |
+| POST | `/seasons` | シーズン登録 | 必要 |
+| PUT | `/seasons/{season_id}` | シーズン更新 | 必要 |
+| GET | `/seasons/{season_id}/batting-stats` | シーズン打撃成績取得 | - |
+| GET | `/seasons/{season_id}/pitching-decisions` | シーズンの勝敗・セーブ取得 | - |
 
 ## Teams
 
-| Method | Endpoint | 内容 |
-| --- | --- | --- |
-| GET | `/teams` | チーム一覧取得 |
+| Method | Endpoint | 内容 | 管理者 |
+| --- | --- | --- | --- |
+| GET | `/teams` | チーム一覧取得 | - |
+| GET | `/teams/{team_id}` | チーム詳細取得 | - |
+| POST | `/teams` | チーム登録 | 必要 |
+| PUT | `/teams/{team_id}` | チーム更新 | 必要 |
 
 ## Matches
 
-| Method | Endpoint | 内容 |
-| --- | --- | --- |
-| GET | `/matches` | 試合一覧取得 |
-| GET | `/matches/{match_id}` | 試合詳細取得 |
-| POST | `/matches` | 試合登録 |
-| PUT | `/matches/{match_id}` | 試合更新 |
-| DELETE | `/matches/{match_id}` | 試合削除（試合結果が登録済みの場合は409） |
-| PUT | `/matches/{match_id}/teams` | 対戦チーム登録・更新 |
+| Method | Endpoint | 内容 | 管理者 |
+| --- | --- | --- | --- |
+| GET | `/matches` | 試合一覧取得 | - |
+| GET | `/matches/{match_id}` | 試合詳細取得 | - |
+| POST | `/matches` | 試合登録 | 必要 |
+| PUT | `/matches/{match_id}` | 試合更新 | 必要 |
+| DELETE | `/matches/{match_id}` | 試合削除（試合結果が登録済みの場合は409） | 必要 |
+| GET | `/matches/{match_id}/teams` | 対戦チーム取得 | - |
+| PUT | `/matches/{match_id}/teams` | 対戦チーム登録・更新 | 必要 |
+| GET | `/matches/{match_id}/innings` | イニング別得点取得 | - |
+| PUT | `/matches/{match_id}/innings` | イニング別得点登録・更新 | 必要 |
+| GET | `/matches/{match_id}/lineup` | 出場選手・守備位置取得 | - |
+| PUT | `/matches/{match_id}/lineup` | 出場選手・守備位置登録・更新 | 必要 |
+| GET | `/matches/{match_id}/batting-stats` | 打撃成績取得 | - |
+| PUT | `/matches/{match_id}/batting-stats` | 打撃成績登録・更新 | 必要 |
+| GET | `/matches/{match_id}/batteries` | バッテリー履歴取得 | - |
+| PUT | `/matches/{match_id}/batteries` | バッテリー履歴登録・更新 | 必要 |
+| GET | `/matches/{match_id}/pitching-decisions` | 勝敗・セーブ取得 | - |
+| PUT | `/matches/{match_id}/pitching-decisions` | 勝敗・セーブ登録・更新 | 必要 |
 
-今後、試合結果・打撃成績・出場選手などのAPIを拡張していきます。
+## 動作確認
+
+| Method | Endpoint | 内容 | 管理者 |
+| --- | --- | --- | --- |
+| GET | `/` | APIの起動確認 | - |
+| GET | `/health/db` | Databaseの接続確認 | - |
 
 ---
 
@@ -653,6 +775,7 @@ database/init.sql
 - 2026年シーズン
 - アスレチックス
 - 初期選手
+- 試合データ
 
 などを登録しています。
 
@@ -714,7 +837,9 @@ http://localhost:8081
 
 接続先はDocker Composeの`db`サービスです。
 
-ログイン情報は`docker-compose.yml`で管理しています。
+ログイン情報はルートの`.env`で管理しています。rootユーザーで自動的にログインします。
+
+phpMyAdminは開発環境専用で、本番環境では起動しません。
 
 ---
 
@@ -1048,59 +1173,45 @@ React
 
 # 38. 現在の実装状況
 
-現在Backendでは、基本的なマスタ情報および選手情報についてAPI連携を実装しています。
+## 公開ページ
 
-## 実装済み
+- トップページ（直近の試合結果・次の試合日程）
+- 選手一覧・選手詳細
+- 試合結果一覧・試合結果詳細
+- 試合日程
+- 個人成績・成績詳細（シーズン別の打撃成績）
 
-- FastAPI起動
-- MySQL接続
-- SQLAlchemyによるORM
-- Swagger UI
-- 選手一覧取得
-- 選手詳細取得
-- 選手登録
-- 選手更新
-- 選手の守備位置取得
-- 選手の守備位置更新
-- 守備位置一覧取得
-- シーズン一覧取得
-- チーム一覧取得
-- 試合登録
+## 管理画面（管理者のみ）
+
+- ログイン・ログアウト
+- 選手の登録・編集
+- 試合日程の登録・編集・削除
+- 試合結果の登録（イニング別得点・バッテリー・勝敗・セーブ）
+- 出場選手・打撃成績の登録
+
+## Backend
+
+- 認証（JWT・CSRFトークン）と管理者権限の確認
+- 選手・守備位置・シーズン・チーム・試合のAPI
+- イニング別得点・出場選手・打撃成績・バッテリー・勝敗のAPI
+- シーズン別の成績集計
+
+## 公開・運用
+
+- Docker Composeによる本番構成
+- GitHub Actionsによる自動デプロイ
+- PRのDiscord通知
 
 ---
 
 # 39. 今後の実装予定
 
-今後は以下の機能を段階的に実装します。
+現時点で未対応の主な項目は以下です。
 
-## 試合関連
-
-- 試合一覧取得
-- 試合詳細取得
-- 試合結果更新
-- イニング別得点管理
-- 対戦チーム管理
-
-## 出場選手関連
-
-- スターティングメンバー登録
-- 選手交代
-- 守備位置変更
-- 出場履歴管理
-
-## 打撃成績関連
-
-- 試合ごとの打撃成績登録
-- 打撃成績更新
-- シーズン成績集計
-- 選手別成績取得
-
-## 投手関連
-
-- 勝利投手
-- 敗戦投手
-- セーブ投手
-- バッテリー履歴
+- NEWSの管理（トップページのNEWSは固定表示）
+- シーズン・チームの管理画面（APIは実装済み）
+- シーズン別の勝敗・セーブの画面表示（APIは実装済み）
+- 自動テスト
 
 ---
 
@@ -1191,26 +1302,55 @@ React・画面・コンポーネント
 
 # 42. 開発環境と本番環境
 
-現在はlocalhost上で開発を行います。
+## 開発環境
 
 ```text
-開発環境
-
 Mac
- ↓
-Docker
- ├── FastAPI
- ├── MySQL
- └── phpMyAdmin
-
-Mac
- ↓
-React / Vite
+ ├── React / Vite（localhost:5173）
+ └── Docker（docker-compose.yml）
+      ├── FastAPI
+      ├── MySQL
+      └── phpMyAdmin
 ```
 
-開発完了後は、VPSなどのサーバー環境へ配置して公開する予定です。
+## 本番環境
 
-本番環境の詳細な構成については、公開環境構築時に別途設計します。
+```text
+Browser
+   │ HTTPS
+   ▼
+VPS / Docker（docker-compose.prod.yml）
+ ├── Caddy
+ │    ├── /api/*   → FastAPIへ転送
+ │    └── それ以外 → ビルド済みのReactを配信
+ ├── FastAPI
+ └── MySQL
+```
+
+HTTPS証明書は、`.env`の`DOMAIN`に指定したドメインに対してCaddyが自動で取得します。
+
+本番環境では、開発環境から以下の設定を変更します。
+
+| ファイル | 変数 | 本番環境での設定 |
+| --- | --- | --- |
+| `.env` | `DOMAIN` | 公開するドメイン |
+| `backend/.env` | `CORS_ALLOW_ORIGINS` | 公開するサイトのURL |
+| `backend/.env` | `JWT_SECRET_KEY` | 本番専用のランダムな文字列（必ず設定する） |
+| `backend/.env` | `COOKIE_SECURE` | `true` |
+
+Frontendの接続先（`/api`）と`ENVIRONMENT=production`は、`docker-compose.prod.yml`で設定しています。
+
+手動で起動する場合：
+
+```bash
+docker compose -f docker-compose.prod.yml up -d --build
+```
+
+## デプロイ
+
+`main`へPRをマージすると、GitHub Actions（`deploy.yml`）がVPSへSSH接続し、デプロイを開始します。実行される処理はVPS側で設定しています。
+
+`main`へのマージは本番環境へ反映されるため、動作確認を終えてからマージしてください。
 
 ---
 
